@@ -6,7 +6,7 @@ on:
       tag:
         description: 'Release tag (e.g. v1.0.0-beta.1)'
         required: true
-        default: 'v1.0.0-beta.1'
+        default: 'v1.0.0-beta.2'
   push:
     tags:
       - 'v*-beta*'
@@ -114,13 +114,13 @@ jobs:
         run: |
           TAG="${{ github.event.inputs.tag || github.ref_name }}"
           if [ -z "$TAG" ] || [ "$TAG" = "main" ]; then
-            TAG="v1.0.0-beta.1"
+            TAG="v1.0.0-beta.2"
           fi
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" LOCUS-PG-beta.apk --clobber
           else
             gh release create "$TAG" LOCUS-PG-beta.apk \
-              --title "LOCUS PG $TAG (Android Beta APK)" \
-              --notes "Beta Android APK wrapping https://locuspg.vercel.app via Trusted Web Activity (TWA). Automatically pulls the latest web updates and supports Google Sign-In via Chrome." \
+              --title "LOCUS PG $TAG (Android Beta APK · Fullscreen)" \
+              --notes "Fullscreen Android TWA APK verified via Digital Asset Links (https://locuspg.vercel.app/.well-known/assetlinks.json) — no browser URL bar, looks and behaves like a native app. Automatically pulls the latest web updates and supports Google Sign-In via Chrome. (Note: uninstall v1.0.0-beta.1 first before installing v1.0.0-beta.2 since this release switches to a permanent signing key.)" \
               --prerelease
           fi

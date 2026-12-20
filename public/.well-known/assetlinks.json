@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vercel.locuspg.twa",
+      "sha256_cert_fingerprints": [
+        "D3:BA:F9:FD:30:6A:CC:17:9D:08:16:1A:15:CD:A8:D5:F1:41:32:9B:A0:4E:A1:02:27:DC:D5:8F:1F:72:F0:78"
+      ]
+    }
+  }
+]
