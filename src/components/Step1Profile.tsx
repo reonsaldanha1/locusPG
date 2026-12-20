@@ -309,7 +309,7 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
         >
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2.5">
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+              <h2 className="bg-gradient-to-r from-[#36338B] via-violet-600 to-fuchsia-500 bg-clip-text text-2xl sm:text-[1.85rem] font-extrabold leading-tight tracking-tight text-transparent dark:from-indigo-300 dark:via-violet-400 dark:to-fuchsia-400">
                 Tell us about yourself
               </h2>
               <MagneticButton
