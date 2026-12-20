@@ -377,6 +377,14 @@ export default function App() {
   const comparedProperties = properties.filter((p) => compareIds.includes(p.id));
 
   const openPartnerPortal = () => {
+    try {
+      localStorage.removeItem('locus_partner_token');
+      localStorage.removeItem('locus_partner_user');
+    } catch {
+      // ignore
+    }
+    setPartnerToken(null);
+    setPartnerUser(null);
     window.location.hash = '#/partner';
     setPortalMode('partner');
     resetScrollToTop();
