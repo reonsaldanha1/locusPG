@@ -1,4 +1,5 @@
 import {
+  ArrowLeft,
   ArrowRight,
   BookOpen,
   Briefcase,
@@ -24,6 +25,7 @@ import type {
   StudentProfile,
 } from '../types/locus';
 import { validateStep1Profile } from '../utils/housingLogic';
+import { resetScrollToTop } from '../utils/scrollToTop';
 import { ClerkProfileQuickSignIn, isClerkEnabled } from './ClerkAuthControls';
 import { MagneticButton } from './MagneticButton';
 
@@ -123,6 +125,7 @@ const BUDGET_TIERS: BudgetTier[] = [
 
 export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProps) {
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [mobileStep, setMobileStep] = useState<1 | 2>(1);
 
   const toggleLookingFor = (item: AccommodationInterest) => {
     const exists = profile.lookingFor.includes(item);
@@ -158,11 +161,26 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
     onChange({ ...profile, lifestyles: next });
   };
 
+  const handleMobileNext = () => {
+    const validationErrors = validateStep1Profile(profile);
+    if (validationErrors.fullName) {
+      setErrors((prev) => ({ ...prev, fullName: validationErrors.fullName }));
+      return;
+    }
+    setErrors((prev) => ({ ...prev, fullName: '' }));
+    setMobileStep(2);
+    resetScrollToTop();
+  };
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     const validationErrors = validateStep1Profile(profile);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
+      if (validationErrors.fullName) {
+        setMobileStep(1);
+        resetScrollToTop();
+      }
       return;
     }
     setErrors({});
@@ -299,62 +317,98 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
               timeline.
             </p>
             {isClerkEnabled && <ClerkProfileQuickSignIn />}
+
+            {/* Mobile 2-Step Progress Indicator */}
+            <div className="mt-4 md:hidden">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-slate-600 dark:text-slate-400">
+                <span>
+                  {mobileStep === 1 ? 'Part 1 of 2 · Basic Info' : 'Part 2 of 2 · Preferences'}
+                </span>
+                <span className="tabular-nums">{mobileStep === 1 ? '50%' : '100%'}</span>
+              </div>
+              <div className="mt-1.5 grid grid-cols-2 gap-1.5">
+                <div className="h-1.5 rounded-full bg-[#36338B] dark:bg-indigo-500" />
+                <div
+                  className={`h-1.5 rounded-full transition-colors ${
+                    mobileStep === 2
+                      ? 'bg-[#36338B] dark:bg-indigo-500'
+                      : 'bg-slate-200 dark:bg-white/10'
+                  }`}
+                />
+              </div>
+            </div>
           </div>
 
           <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
-            <div>
-              <label htmlFor="student-full-name" className="block text-sm font-semibold text-slate-800 dark:text-slate-200">
-                Full Name <span className="text-rose-600">*</span>
-              </label>
-              <input
-                id="student-full-name"
-                type="text"
-                value={profile.fullName}
-                onChange={(e) => {
-                  onChange({ ...profile, fullName: e.target.value });
-                  if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: '' }));
-                }}
-                placeholder="e.g. Aarav Nair"
-                className={`mt-1.5 h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#36338B] focus:outline-none focus:ring-2 focus:ring-[#36338B]/20 dark:bg-[#12121a] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-indigo-400 ${
-                  errors.fullName ? 'border-rose-500' : 'border-slate-200 dark:border-white/15'
-                }`}
-              />
-              {errors.fullName && (
-                <p role="alert" className="mt-1.5 text-xs font-medium text-rose-600">
-                  {errors.fullName}
-                </p>
-              )}
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {/* Part 1 (Mobile Page 1 / Always visible on Desktop) */}
+            <div className={mobileStep === 1 ? 'space-y-5' : 'hidden md:block space-y-5'}>
               <div>
-                <label htmlFor="student-email" className="block text-sm font-semibold text-slate-800 dark:text-slate-200">
-                  Student Email
+                <label htmlFor="student-full-name" className="block text-sm font-semibold text-slate-800 dark:text-slate-200">
+                  Full Name <span className="text-rose-600">*</span>
                 </label>
                 <input
-                  id="student-email"
-                  type="email"
-                  value={profile.email}
-                  onChange={(e) => onChange({ ...profile, email: e.target.value })}
-                  placeholder="name@college.edu"
-                  className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#36338B] focus:outline-none focus:ring-2 focus:ring-[#36338B]/20 dark:border-white/15 dark:bg-[#12121a] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-indigo-400"
+                  id="student-full-name"
+                  type="text"
+                  value={profile.fullName}
+                  onChange={(e) => {
+                    onChange({ ...profile, fullName: e.target.value });
+                    if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: '' }));
+                  }}
+                  placeholder="e.g. Aarav Nair"
+                  className={`mt-1.5 h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#36338B] focus:outline-none focus:ring-2 focus:ring-[#36338B]/20 dark:bg-[#12121a] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-indigo-400 ${
+                    errors.fullName ? 'border-rose-500' : 'border-slate-200 dark:border-white/15'
+                  }`}
                 />
+                {errors.fullName && (
+                  <p role="alert" className="mt-1.5 text-xs font-medium text-rose-600">
+                    {errors.fullName}
+                  </p>
+                )}
               </div>
-              <div>
-                <label htmlFor="student-phone" className="block text-sm font-semibold text-slate-800 dark:text-slate-200">
-                  Phone Number
-                </label>
-                <input
-                  id="student-phone"
-                  type="tel"
-                  value={profile.phone}
-                  onChange={(e) => onChange({ ...profile, phone: e.target.value })}
-                  placeholder="+91 98450 00000"
-                  className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#36338B] focus:outline-none focus:ring-2 focus:ring-[#36338B]/20 dark:border-white/15 dark:bg-[#12121a] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-indigo-400"
-                />
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="student-email" className="block text-sm font-semibold text-slate-800 dark:text-slate-200">
+                    Student Email
+                  </label>
+                  <input
+                    id="student-email"
+                    type="email"
+                    value={profile.email}
+                    onChange={(e) => onChange({ ...profile, email: e.target.value })}
+                    placeholder="name@college.edu"
+                    className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#36338B] focus:outline-none focus:ring-2 focus:ring-[#36338B]/20 dark:border-white/15 dark:bg-[#12121a] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-indigo-400"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="student-phone" className="block text-sm font-semibold text-slate-800 dark:text-slate-200">
+                    Phone Number
+                  </label>
+                  <input
+                    id="student-phone"
+                    type="tel"
+                    value={profile.phone}
+                    onChange={(e) => onChange({ ...profile, phone: e.target.value })}
+                    placeholder="+91 98450 00000"
+                    className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#36338B] focus:outline-none focus:ring-2 focus:ring-[#36338B]/20 dark:border-white/15 dark:bg-[#12121a] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-indigo-400"
+                  />
+                </div>
+              </div>
+
+              <div className="border-t border-slate-100 pt-4 dark:border-white/10 md:hidden">
+                <MagneticButton
+                  type="button"
+                  onClick={handleMobileNext}
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#36338B] px-5 py-3 text-sm font-semibold text-white hover:bg-[#29266E] dark:bg-indigo-600 dark:hover:bg-indigo-500 transition-colors cursor-pointer"
+                >
+                  <span>Next: Preferences</span>
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </MagneticButton>
               </div>
             </div>
 
+            {/* Part 2 (Mobile Page 2 / Always visible on Desktop) */}
+            <div className={mobileStep === 2 ? 'space-y-5' : 'hidden md:block space-y-5'}>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <span className="block text-sm font-semibold text-slate-800 dark:text-slate-200">
@@ -609,17 +663,31 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 Your budget pre-configures map price filters in PGs.
               </p>
-              <MagneticButton
-                type="submit"
-                className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#36338B] px-5 py-3 text-sm font-semibold text-white hover:bg-[#29266E] dark:bg-indigo-600 dark:hover:bg-indigo-500 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#36338B] focus-visible:ring-offset-2"
-              >
-                <span>
-                  {(profile.role ?? 'Student') === 'Worker'
-                    ? 'Continue to Location Access'
-                    : 'Continue to College Selection'}
-                </span>
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </MagneticButton>
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileStep(1);
+                    resetScrollToTop();
+                  }}
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-white/15 dark:bg-[#12121a] dark:text-slate-200 dark:hover:bg-white/5 cursor-pointer md:hidden"
+                >
+                  <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Back to Basic Info</span>
+                </button>
+                <MagneticButton
+                  type="submit"
+                  className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#36338B] px-5 py-3 text-sm font-semibold text-white hover:bg-[#29266E] dark:bg-indigo-600 dark:hover:bg-indigo-500 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#36338B] focus-visible:ring-offset-2"
+                >
+                  <span>
+                    {(profile.role ?? 'Student') === 'Worker'
+                      ? 'Continue to Location Access'
+                      : 'Continue to College Selection'}
+                  </span>
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </MagneticButton>
+              </div>
+            </div>
             </div>
           </form>
         </div>
