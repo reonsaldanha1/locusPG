@@ -33,7 +33,8 @@
     <script>
       (function () {
         try {
-          var t = localStorage.getItem('locus_theme') || 'dark';
+          var signedIn = localStorage.getItem('locus_clerk_was_signed_in') === '1';
+          var t = signedIn && localStorage.getItem('locus_theme') === 'dark' ? 'dark' : 'light';
           if (t === 'dark') {
             document.documentElement.classList.add('dark');
             document.documentElement.style.colorScheme = 'dark';

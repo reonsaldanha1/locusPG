@@ -139,13 +139,16 @@ export default function App() {
   const [compareModalOpen, setCompareModalOpen] = useState(false);
   const [bookingProperty, setBookingProperty] = useState<PGProperty | null>(null);
 
-  // Theme state (defaults to AMOLED dark)
+  // Theme state (defaults to light mode; restores saved dark/light preference for signed-in users)
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     try {
-      const saved = localStorage.getItem('locus_theme');
-      return saved === 'light' ? 'light' : 'dark';
+      const signedIn = localStorage.getItem('locus_clerk_was_signed_in') === '1';
+      if (signedIn && localStorage.getItem('locus_theme') === 'dark') {
+        return 'dark';
+      }
+      return 'light';
     } catch {
-      return 'dark';
+      return 'light';
     }
   });
 
@@ -259,6 +262,9 @@ export default function App() {
     }
     if (Array.isArray(data.savedIds)) {
       setSavedIds(data.savedIds);
+    }
+    if (data.theme === 'dark' || data.theme === 'light') {
+      setTheme(data.theme);
     }
   }, []);
 
@@ -434,6 +440,7 @@ export default function App() {
     setSavedIds([]);
     setCompareIds([]);
     setPreferences(createDefaultFilters(computeBudgetMaxRent(INITIAL_PROFILE.targetBudget)));
+    setTheme('light');
     setActiveTab('step1');
     try {
       localStorage.removeItem('locus_student_profile');
@@ -442,6 +449,7 @@ export default function App() {
       localStorage.removeItem('locus_setup_completed');
       localStorage.removeItem('locus_profile_saved');
       localStorage.removeItem('locus_saved_ids');
+      localStorage.setItem('locus_theme', 'light');
       localStorage.setItem('locus_active_tab', 'step1');
     } catch {
       // ignore
@@ -508,6 +516,7 @@ export default function App() {
           setupCompleted={setupCompleted}
           bookings={bookings}
           savedIds={savedIds}
+          theme={theme}
           onHydrateSavedState={handleHydrateSavedState}
           onSyncIdentity={handleSyncIdentity}
           onSignOutReset={handleSignOutReset}

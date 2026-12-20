@@ -18,6 +18,7 @@ export interface SavedLocusUserData {
   setupCompleted: boolean;
   bookings?: BookingRequest[];
   savedIds?: string[];
+  theme?: 'dark' | 'light';
   updatedAt: number;
 }
 
@@ -68,6 +69,7 @@ interface ClerkProfileSyncProps {
   setupCompleted: boolean;
   bookings: BookingRequest[];
   savedIds: string[];
+  theme: 'dark' | 'light';
   onHydrateSavedState: (data: SavedLocusUserData) => void;
   onSyncIdentity: (name: string, email: string) => void;
   onSignOutReset: () => void;
@@ -87,6 +89,7 @@ export function ClerkProfileSync({
   setupCompleted,
   bookings,
   savedIds,
+  theme,
   onHydrateSavedState,
   onSyncIdentity,
   onSignOutReset,
@@ -149,6 +152,7 @@ export function ClerkProfileSync({
         setupCompleted: saved.setupCompleted,
         bookings: saved.bookings ?? [],
         savedIds: saved.savedIds ?? [],
+        theme: saved.theme ?? 'light',
       });
       onHydrateSavedState(saved);
       if (saved.setupCompleted) {
@@ -179,12 +183,20 @@ export function ClerkProfileSync({
       setupCompleted,
       bookings: bookings.slice(0, 15),
       savedIds,
+      theme,
     };
     const signature = JSON.stringify(coreSnapshot);
     if (signature === lastSavedSignatureRef.current) return;
 
-    // Only persist once user has at least a name, completed setup, or bookings
-    if (!studentProfile.fullName.trim() && !setupCompleted && bookings.length === 0) return;
+    // Only persist once user has at least a name, completed setup, bookings, or explicit dark theme
+    if (
+      !studentProfile.fullName.trim() &&
+      !setupCompleted &&
+      bookings.length === 0 &&
+      theme !== 'dark'
+    ) {
+      return;
+    }
 
     const payload: SavedLocusUserData = {
       ...coreSnapshot,
@@ -217,6 +229,7 @@ export function ClerkProfileSync({
     setupCompleted,
     bookings,
     savedIds,
+    theme,
   ]);
 
   return null;
