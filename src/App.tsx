@@ -372,6 +372,34 @@ export default function App() {
       }
     }
     loadInitial();
+    // Handle shareable deep links (?pg=<id> or ?compare=id1,id2)
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const pgId = params.get('pg');
+      const compareParam = params.get('compare');
+      if (pgId) {
+        const match = SEED_PROPERTIES.find((p) => p.id === pgId);
+        if (match && active) {
+          setProfileSaved(true);
+          setActiveTab('discover');
+          setBookingProperty(match);
+        }
+      } else if (compareParam) {
+        const ids = compareParam
+          .split(',')
+          .map((x) => x.trim())
+          .filter((id) => SEED_PROPERTIES.some((p) => p.id === id))
+          .slice(0, 3);
+        if (ids.length > 0 && active) {
+          setProfileSaved(true);
+          setActiveTab('discover');
+          setCompareIds(ids);
+          setCompareModalOpen(true);
+        }
+      }
+    } catch {
+      // ignore deep link error
+    }
     return () => {
       active = false;
     };

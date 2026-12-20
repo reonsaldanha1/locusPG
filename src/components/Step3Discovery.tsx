@@ -8,7 +8,9 @@ import {
   Search,
   SlidersHorizontal,
   Sparkles,
+  Users,
 } from 'lucide-react';
+import { RoommateBoardModal } from './RoommateBoardModal';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AMENITY_LABELS } from '../data/locusData';
 import type {
@@ -69,6 +71,7 @@ export function Step3Discovery({
   onOpenBookingModal,
 }: Step3DiscoveryProps) {
   const [filterDrawerOpen, setFilterDrawerOpen] = useState(false);
+  const [roommateBoardOpen, setRoommateBoardOpen] = useState(false);
   const [selectedPropertyId, setSelectedPropertyId] = useState<string | null>(null);
   const [hoveredPropertyId, setHoveredPropertyId] = useState<string | null>(null);
   const [mobileView, setMobileView] = useState<'list' | 'map'>('list');
@@ -181,6 +184,15 @@ export function Step3Discovery({
                 className="h-10 w-full rounded-xl border border-slate-200 bg-[#F8F9FC] pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#36338B] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#12121a] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:bg-[#161622]"
               />
             </div>
+
+            <MagneticButton
+              type="button"
+              onClick={() => setRoommateBoardOpen(true)}
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:border-[#36338B]/40 hover:text-[#36338B] dark:border-white/15 dark:bg-[#12121a] dark:text-slate-200 dark:hover:border-indigo-400 dark:hover:text-indigo-300 transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <Users className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Roommates</span>
+            </MagneticButton>
 
             <MagneticButton
               type="button"
@@ -475,6 +487,13 @@ export function Step3Discovery({
         onChange={onChangePreferences}
         onReset={onResetPreferences}
         resultCount={filteredProperties.length}
+      />
+
+      <RoommateBoardModal
+        isOpen={roommateBoardOpen}
+        onClose={() => setRoommateBoardOpen(false)}
+        college={college}
+        studentProfile={studentProfile}
       />
     </section>
   );

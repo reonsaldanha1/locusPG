@@ -1,17 +1,24 @@
 import {
   BedDouble,
+  Calculator,
   Calendar,
   CheckCircle2,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   ChevronUp,
   Languages,
   MapPin,
+  MessageCircle,
+  Navigation,
+  Phone,
   ShieldCheck,
   Sparkles,
   Utensils,
   X,
 } from 'lucide-react';
 import { useMemo, useState, type FormEvent } from 'react';
+import { PropertyReviewsPanel } from './PropertyReviewsPanel';
 import {
   AMENITY_LABELS,
   FOOD_POLICY_LABELS,
@@ -72,6 +79,10 @@ export function PropertyBookingModal({
   const [error, setError] = useState('');
   const [confirmedBooking, setConfirmedBooking] = useState<BookingRequest | null>(null);
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
+  const [galleryIndex, setGalleryIndex] = useState<number>(0);
+  const [includeElectricity, setIncludeElectricity] = useState(true);
+  const [includeLaundry, setIncludeLaundry] = useState(false);
+  const [includeMaintenance, setIncludeMaintenance] = useState(false);
   const [showResidentBreakdown, setShowResidentBreakdown] = useState(false);
 
   const profileMatch = useMemo(
@@ -341,14 +352,96 @@ export function PropertyBookingModal({
           ) : (
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               {/* Left Property Info */}
-              <div className="space-y-5 lg:col-span-6">
-                <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-white/10 dark:bg-white/5">
-                  <img
-                    src={property.imageUrl}
-                    alt={property.name}
-                    referrerPolicy="no-referrer"
-                    className="aspect-[4/3] w-full object-cover"
-                  />
+              <div className="space-y-4 lg:col-span-6">
+                {/* Photo Gallery Carousel */}
+                {(() => {
+                  const gallery = [
+                    { label: 'Main View', src: property.imageUrl },
+                    { label: 'Room Interior', src: '/images/pg_twin_room_1794843949178.jpg' },
+                    { label: 'Study & Common', src: '/images/pg_study_lounge_1794844028191.jpg' },
+                    { label: 'Dining / Mess', src: '/images/pg_dining_mess_1794844061013.jpg' },
+                  ];
+                  const activeSlide = gallery[galleryIndex % gallery.length];
+                  return (
+                    <div className="space-y-2">
+                      <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-white/10 dark:bg-white/5">
+                        <img
+                          src={activeSlide.src}
+                          alt={`${property.name} — ${activeSlide.label}`}
+                          referrerPolicy="no-referrer"
+                          className="aspect-[4/3] w-full object-cover"
+                        />
+                        <span className="absolute bottom-2 left-2 rounded-md bg-black/65 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-xs">
+                          {activeSlide.label} ({galleryIndex + 1}/{gallery.length})
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setGalleryIndex((i) => (i - 1 + gallery.length) % gallery.length)}
+                          aria-label="Previous photo"
+                          className="absolute left-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white hover:bg-black/75 cursor-pointer"
+                        >
+                          <ChevronLeft className="h-4 w-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setGalleryIndex((i) => (i + 1) % gallery.length)}
+                          aria-label="Next photo"
+                          className="absolute right-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white hover:bg-black/75 cursor-pointer"
+                        >
+                          <ChevronRight className="h-4 w-4" />
+                        </button>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {gallery.map((slide, idx) => (
+                          <button
+                            key={slide.label}
+                            type="button"
+                            onClick={() => setGalleryIndex(idx)}
+                            className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
+                              galleryIndex === idx
+                                ? 'border-[#36338B] bg-[#36338B] text-white dark:border-indigo-500 dark:bg-indigo-600'
+                                : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-white/15 dark:bg-[#12121a] dark:text-slate-300'
+                            }`}
+                          >
+                            {slide.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })()}
+
+                {/* One-Tap Contact & Walking Directions */}
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href="tel:+919845000000"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-white/15 dark:bg-[#12121a] dark:text-slate-200"
+                  >
+                    <Phone className="h-3.5 w-3.5 text-[#36338B] dark:text-indigo-400" aria-hidden="true" />
+                    Call Warden
+                  </a>
+                  <a
+                    href={`https://wa.me/919845000000?text=${encodeURIComponent(
+                      `Hi! I'm interested in ${property.name} (${property.neighborhood}) on LOCUS.`,
+                    )}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                    WhatsApp
+                  </a>
+                  <a
+                    href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+                      `${property.name}, ${property.address || property.neighborhood}, Bengaluru`,
+                    )}&travelmode=walking`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-white/15 dark:bg-[#12121a] dark:text-slate-200"
+                  >
+                    <Navigation className="h-3.5 w-3.5 text-[#36338B] dark:text-indigo-400" aria-hidden="true" />
+                    Directions
+                  </a>
                 </div>
 
                 <div>
@@ -366,6 +459,41 @@ export function PropertyBookingModal({
                       {property.foodPolicy.map((f) => FOOD_POLICY_LABELS[f]).join(' · ')}
                     </span>
                   </p>
+                </div>
+
+                {/* Hidden Cost / True First-Month Calculator */}
+                <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-white/10 dark:bg-[#12121a]">
+                  <p className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-slate-800 uppercase dark:text-slate-200">
+                    <Calculator className="h-3.5 w-3.5 text-[#36338B] dark:text-indigo-400" aria-hidden="true" />
+                    True First-Month Cost Estimate
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-2 text-[11px]">
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 py-1 dark:border-white/10 dark:bg-black dark:text-slate-300">
+                      <input type="checkbox" checked={includeElectricity} onChange={(e) => setIncludeElectricity(e.target.checked)} className="accent-[#36338B]" />
+                      Electricity (~₹600)
+                    </label>
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 py-1 dark:border-white/10 dark:bg-black dark:text-slate-300">
+                      <input type="checkbox" checked={includeLaundry} onChange={(e) => setIncludeLaundry(e.target.checked)} className="accent-[#36338B]" />
+                      Laundry (~₹400)
+                    </label>
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 py-1 dark:border-white/10 dark:bg-black dark:text-slate-300">
+                      <input type="checkbox" checked={includeMaintenance} onChange={(e) => setIncludeMaintenance(e.target.checked)} className="accent-[#36338B]" />
+                      Maintenance (~₹300)
+                    </label>
+                  </div>
+                  <div className="mt-2.5 flex items-center justify-between border-t border-slate-200 pt-2 text-xs dark:border-white/10">
+                    <span className="text-slate-600 dark:text-slate-400">
+                      Est. Total Move-In (incl. deposit)
+                    </span>
+                    <span className="font-mono font-bold text-[#36338B] dark:text-indigo-300 tabular-nums">
+                      {formatINR(
+                        estimate.totalMoveInDue +
+                          (includeElectricity ? 600 : 0) +
+                          (includeLaundry ? 400 : 0) +
+                          (includeMaintenance ? 300 : 0),
+                      )}
+                    </span>
+                  </div>
                 </div>
 
                 <div>
@@ -390,6 +518,12 @@ export function PropertyBookingModal({
                     {property.amenities.map((a) => AMENITY_LABELS[a]).join(' · ')}
                   </p>
                 </div>
+
+                <PropertyReviewsPanel
+                  propertyId={property.id}
+                  defaultAuthor={studentProfile.fullName}
+                  defaultCourse={studentProfile.course}
+                />
               </div>
 
               {/* Right Booking Configurator */}

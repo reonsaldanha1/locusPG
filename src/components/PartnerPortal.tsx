@@ -894,6 +894,49 @@ export function PartnerPortal({
                 </div>
               </div>
 
+              {/* Portfolio Analytics Summary */}
+              {(() => {
+                const totalBeds = properties.reduce((sum, p) => sum + (p.bedsAvailable || 0), 0);
+                const confirmedCount = bookings.filter((b) => b.status === 'confirmed').length;
+                const visitCount = bookings.filter((b) => b.status === 'visit_scheduled').length;
+                const ownedPct = properties.length ? Math.round((metrics.collegeOwnedCount / properties.length) * 100) : 0;
+                const verifiedPct = properties.length ? Math.round((metrics.collegeVerifiedCount / properties.length) * 100) : 0;
+                const pendingPct = Math.max(0, 100 - ownedPct - verifiedPct);
+                return (
+                  <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-[#0a0a0f]">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                          Portfolio Analytics
+                        </h3>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                          {totalBeds} open beds · {confirmedCount} confirmed bookings · {visitCount} upcoming visits
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold">
+                        <span className="inline-flex items-center gap-1.5 text-[#36338B] dark:text-indigo-400">
+                          <span className="h-2 w-2 rounded-full bg-[#36338B] dark:bg-indigo-500" />
+                          Owned ({ownedPct}%)
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
+                          <span className="h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-500" />
+                          Verified ({verifiedPct}%)
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 text-amber-700 dark:text-amber-400">
+                          <span className="h-2 w-2 rounded-full bg-amber-500" />
+                          Pending ({pendingPct}%)
+                        </span>
+                      </div>
+                    </div>
+                    <div className="mt-3 flex h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
+                      <div className="h-full bg-[#36338B] dark:bg-indigo-500" style={{ width: `${ownedPct}%` }} />
+                      <div className="h-full bg-emerald-600 dark:bg-emerald-500" style={{ width: `${verifiedPct}%` }} />
+                      <div className="h-full bg-amber-500" style={{ width: `${pendingPct}%` }} />
+                    </div>
+                  </div>
+                );
+              })()}
+
               {/* Filter Tabs & Search */}
               <div className="mt-6 rounded-2xl border border-slate-200 bg-white dark:border-white/10 dark:bg-[#0a0a0f]">
                 <div className="flex flex-col gap-3 border-b border-slate-200 p-4 dark:border-white/10 sm:flex-row sm:items-center sm:justify-between">
@@ -955,6 +998,7 @@ export function PartnerPortal({
                         <th className="px-4 py-3">Property Details</th>
                         <th className="px-4 py-3">Campus</th>
                         <th className="px-4 py-3">Starting Rent</th>
+                        <th className="px-4 py-3">Open Beds</th>
                         <th className="px-4 py-3">Audit Score</th>
                         <th className="px-4 py-3">Verification Status</th>
                         <th className="px-4 py-3 text-right">Action</th>
@@ -985,6 +1029,39 @@ export function PartnerPortal({
                           </td>
                           <td className="px-4 py-3.5 font-mono text-xs font-semibold text-slate-900 dark:text-white tabular-nums">
                             {formatINR(pg.startingRent)}/mo
+                          </td>
+                          <td className="px-4 py-3.5">
+                            <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 p-0.5 dark:border-white/15 dark:bg-[#12121a]">
+                              <button
+                                type="button"
+                                aria-label={`Decrease available beds for ${pg.name}`}
+                                onClick={() =>
+                                  onPropertyUpdated({
+                                    ...pg,
+                                    bedsAvailable: Math.max(0, pg.bedsAvailable - 1),
+                                  })
+                                }
+                                className="flex h-6 w-6 items-center justify-center rounded bg-white text-xs font-bold text-slate-700 hover:bg-slate-100 dark:bg-black dark:text-slate-200 cursor-pointer"
+                              >
+                                −
+                              </button>
+                              <span className="min-w-[20px] text-center font-mono text-xs font-bold text-slate-900 dark:text-white tabular-nums">
+                                {pg.bedsAvailable}
+                              </span>
+                              <button
+                                type="button"
+                                aria-label={`Increase available beds for ${pg.name}`}
+                                onClick={() =>
+                                  onPropertyUpdated({
+                                    ...pg,
+                                    bedsAvailable: pg.bedsAvailable + 1,
+                                  })
+                                }
+                                className="flex h-6 w-6 items-center justify-center rounded bg-white text-xs font-bold text-slate-700 hover:bg-slate-100 dark:bg-black dark:text-slate-200 cursor-pointer"
+                              >
+                                +
+                              </button>
+                            </div>
                           </td>
                           <td className="px-4 py-3.5 font-mono text-xs font-bold text-slate-800 dark:text-slate-200 tabular-nums">
                             {pg.auditScore}/100
