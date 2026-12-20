@@ -188,8 +188,8 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
   };
 
   return (
-    <section className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+    <section className="mx-auto max-w-[1200px] px-3 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-10">
+      <div className="mb-3 sm:mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
         <span>
           Step 1 of 2 · {(profile.role ?? 'Student') === 'Worker' ? 'Worker Profile' : 'Student Profile'}
         </span>
@@ -197,21 +197,38 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
       </div>
 
       <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm dark:border-white/10 dark:bg-[#0a0a0f] lg:grid-cols-12 lg:items-stretch">
-        {/* Left Brand Showcase Panel (Deep LOCUS Indigo Gradient) */}
-        <div className="relative flex flex-col justify-between bg-gradient-to-br from-[#14113E] via-[#241F66] to-[#36338B] p-6 text-white sm:p-8 lg:col-span-5 lg:p-10">
+        {/* Left Brand Showcase Panel (Compact on mobile so form sits above the fold) */}
+        <div className="relative flex flex-col justify-between bg-gradient-to-br from-[#14113E] via-[#241F66] to-[#36338B] p-4 text-white sm:p-7 lg:col-span-5 lg:p-10">
           <div>
-            <p className="text-xs font-semibold tracking-wider text-indigo-200 uppercase">
+            <p className="text-[11px] sm:text-xs font-semibold tracking-wider text-indigo-200 uppercase">
               Campus Living Made Effortless
             </p>
-            <h1 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl lg:text-[2.1rem] text-balance">
+            <h1 className="mt-1.5 sm:mt-3 text-xl font-bold leading-snug tracking-tight text-white sm:text-3xl lg:text-[2.1rem] text-balance">
               Your university journey starts with a safe sanctuary.
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-indigo-100/85">
+
+            {/* Compact Trust Pills on Mobile (< lg) */}
+            <div className="mt-3 flex flex-wrap gap-1.5 lg:hidden">
+              <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-medium text-indigo-50">
+                <ShieldCheck className="h-3 w-3 text-emerald-300" aria-hidden="true" />
+                100% Verified
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-medium text-indigo-50">
+                <Wallet className="h-3 w-3 text-indigo-200" aria-hidden="true" />
+                ₹0 Brokerage
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-medium text-indigo-50">
+                <Radar className="h-3 w-3 text-sky-200" aria-hidden="true" />
+                Gate Radar
+              </span>
+            </div>
+
+            <p className="mt-3 hidden text-sm leading-relaxed text-indigo-100/85 lg:block">
               Skip the broker fee traps and shady listings. Connect directly to audited, high-speed
               furnished PGs and hostels within walking distance of Bengaluru campuses.
             </p>
 
-            <div className="mt-7 space-y-3.5">
+            <div className="mt-7 hidden space-y-3.5 lg:block">
               <div className="rounded-xl border border-white/15 bg-white/8 p-4">
                 <div className="flex items-start gap-3">
                   <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" aria-hidden="true" />
@@ -253,7 +270,7 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
             </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-5 text-xs text-indigo-200/90">
+          <div className="mt-8 hidden flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-5 text-xs text-indigo-200/90 lg:flex">
             <span className="inline-flex items-center gap-1.5">
               <Lock className="h-3.5 w-3.5" aria-hidden="true" />
               Encrypted Student Identity
@@ -263,16 +280,16 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
         </div>
 
         {/* Right Form Container */}
-        <div className="p-6 sm:p-8 lg:col-span-7 lg:p-10">
+        <div className="p-4 sm:p-8 lg:col-span-7 lg:p-10">
           <div>
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                 Tell us about yourself
               </h2>
               <MagneticButton
                 type="button"
                 onClick={handleFillSample}
-                className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:border-[#36338B]/40 hover:text-[#36338B] dark:border-white/15 dark:text-slate-300 dark:hover:border-indigo-400 dark:hover:text-indigo-300 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex min-h-10 items-center rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-medium text-slate-600 hover:border-[#36338B]/40 hover:text-[#36338B] dark:border-white/15 dark:text-slate-300 dark:hover:border-indigo-400 dark:hover:text-indigo-300 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 Use sample student
               </MagneticButton>
@@ -395,15 +412,13 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
             </div>
 
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-800 dark:text-slate-200">
-                  <Languages className="h-4 w-4 text-[#36338B] dark:text-indigo-400" aria-hidden="true" />
-                  Language Preference{' '}
-                  <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
-                    (matches roommates &amp; PGs)
-                  </span>
+              <span className="inline-flex flex-wrap items-center gap-1.5 text-sm font-semibold text-slate-800 dark:text-slate-200">
+                <Languages className="h-4 w-4 text-[#36338B] dark:text-indigo-400" aria-hidden="true" />
+                <span>Language Preference</span>
+                <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
+                  (matches roommates &amp; PGs)
                 </span>
-              </div>
+              </span>
               <div className="mt-2 flex flex-wrap gap-2">
                 {LANGUAGE_OPTIONS.map((lang) => {
                   const active = (profile.languages ?? []).includes(lang);
@@ -413,7 +428,7 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
                       type="button"
                       onClick={() => toggleLanguage(lang)}
                       aria-pressed={active}
-                      className={`inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-medium transition-colors cursor-pointer ${
+                      className={`inline-flex min-h-10 items-center gap-1.5 rounded-xl border px-3 text-xs font-medium transition-colors cursor-pointer ${
                         active
                           ? 'border-[#36338B] bg-[#36338B] text-white dark:border-indigo-500 dark:bg-indigo-600'
                           : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 dark:border-white/15 dark:bg-[#12121a] dark:text-slate-300 dark:hover:border-white/25 dark:hover:bg-white/5'
@@ -451,7 +466,7 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
                       type="button"
                       onClick={() => toggleLifestyle(opt.id)}
                       aria-pressed={active}
-                      className={`inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-medium transition-colors cursor-pointer ${
+                      className={`inline-flex min-h-10 items-center gap-1.5 rounded-xl border px-3 text-xs font-medium transition-colors cursor-pointer ${
                         active
                           ? 'border-[#36338B] bg-[#36338B] text-white dark:border-indigo-500 dark:bg-indigo-600'
                           : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 dark:border-white/15 dark:bg-[#12121a] dark:text-slate-300 dark:hover:border-white/25 dark:hover:bg-white/5'
@@ -497,7 +512,7 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
                 <span className="text-sm font-semibold text-slate-800 dark:text-slate-200">
                   I am looking for <span className="text-xs font-normal text-slate-500 dark:text-slate-400">(select all that apply)</span>
                 </span>
-                <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-400">
+                <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-400">
                   <input
                     type="checkbox"
                     checked={profile.bothOrAny}
@@ -592,18 +607,18 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
 
             <div className="flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 dark:border-white/10 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Your budget pre-configures map price filters in Step 3.
+                Your budget pre-configures map price filters in PGs.
               </p>
               <MagneticButton
                 type="submit"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#36338B] px-6 text-sm font-semibold text-white hover:bg-[#29266E] dark:bg-indigo-600 dark:hover:bg-indigo-500 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#36338B] focus-visible:ring-offset-2"
+                className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#36338B] px-5 py-3 text-sm font-semibold text-white hover:bg-[#29266E] dark:bg-indigo-600 dark:hover:bg-indigo-500 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#36338B] focus-visible:ring-offset-2"
               >
                 <span>
                   {(profile.role ?? 'Student') === 'Worker'
                     ? 'Continue to Location Access'
                     : 'Continue to College Selection'}
                 </span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </MagneticButton>
             </div>
           </form>

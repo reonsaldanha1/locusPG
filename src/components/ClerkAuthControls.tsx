@@ -234,7 +234,7 @@ export function ClerkNavbarAuth() {
         <SignInButton mode="modal">
           <MagneticButton
             type="button"
-            className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-800 hover:border-[#36338B]/40 hover:bg-slate-50 dark:border-white/15 dark:bg-[#12121a] dark:text-slate-100 dark:hover:border-indigo-400/50 dark:hover:bg-white/5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-800 hover:border-[#36338B]/40 hover:bg-slate-50 dark:border-white/15 dark:bg-[#12121a] dark:text-slate-100 dark:hover:border-indigo-400/50 dark:hover:bg-white/5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <GoogleGlyph />
             <span>Sign in</span>
@@ -268,10 +268,10 @@ export function ClerkProfileQuickSignIn() {
         <SignInButton mode="modal">
           <MagneticButton
             type="button"
-            className="inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold text-slate-800 hover:border-[#36338B]/40 hover:bg-white dark:border-white/15 dark:bg-[#12121a] dark:text-slate-100 dark:hover:border-indigo-400/50 dark:hover:bg-[#161622] transition-colors cursor-pointer"
+            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 hover:border-[#36338B]/40 hover:bg-white dark:border-white/15 dark:bg-[#12121a] dark:text-slate-100 dark:hover:border-indigo-400/50 dark:hover:bg-[#161622] transition-colors cursor-pointer"
           >
             <GoogleGlyph />
-            <span>Continue with Google to auto-fill profile</span>
+            <span>Continue with Google · Auto-fill</span>
           </MagneticButton>
         </SignInButton>
       </Show>
