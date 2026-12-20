@@ -125,7 +125,7 @@ const BUDGET_TIERS: BudgetTier[] = [
 
 export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProps) {
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [mobileStep, setMobileStep] = useState<1 | 2>(1);
+  const [mobileStep, setMobileStep] = useState<0 | 1 | 2>(0);
 
   const toggleLookingFor = (item: AccommodationInterest) => {
     const exists = profile.lookingFor.includes(item);
@@ -215,38 +215,26 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
       </div>
 
       <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm dark:border-white/10 dark:bg-[#0a0a0f] lg:grid-cols-12 lg:items-stretch">
-        {/* Left Brand Showcase Panel (Compact on mobile so form sits above the fold) */}
-        <div className="relative flex flex-col justify-between bg-gradient-to-br from-[#14113E] via-[#241F66] to-[#36338B] p-4 text-white sm:p-7 lg:col-span-5 lg:p-10">
+        {/* Left Brand Showcase Panel (Full intro page on mobile step 0; always visible on md+) */}
+        <div
+          className={`relative flex-col justify-between bg-gradient-to-br from-[#14113E] via-[#241F66] to-[#36338B] p-6 text-white sm:p-8 lg:col-span-5 lg:p-10 ${
+            mobileStep === 0 ? 'flex' : 'hidden md:flex'
+          }`}
+        >
           <div>
-            <p className="text-[11px] sm:text-xs font-semibold tracking-wider text-indigo-200 uppercase">
+            <p className="text-xs font-semibold tracking-wider text-indigo-200 uppercase">
               Campus Living Made Effortless
             </p>
-            <h1 className="mt-1.5 sm:mt-3 text-xl font-bold leading-snug tracking-tight text-white sm:text-3xl lg:text-[2.1rem] text-balance">
+            <h1 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl lg:text-[2.1rem] text-balance">
               Your university journey starts with a safe sanctuary.
             </h1>
 
-            {/* Compact Trust Pills on Mobile (< lg) */}
-            <div className="mt-3 flex flex-wrap gap-1.5 lg:hidden">
-              <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-medium text-indigo-50">
-                <ShieldCheck className="h-3 w-3 text-emerald-300" aria-hidden="true" />
-                100% Verified
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-medium text-indigo-50">
-                <Wallet className="h-3 w-3 text-indigo-200" aria-hidden="true" />
-                ₹0 Brokerage
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-medium text-indigo-50">
-                <Radar className="h-3 w-3 text-sky-200" aria-hidden="true" />
-                Gate Radar
-              </span>
-            </div>
-
-            <p className="mt-3 hidden text-sm leading-relaxed text-indigo-100/85 lg:block">
+            <p className="mt-3 text-sm leading-relaxed text-indigo-100/85">
               Skip the broker fee traps and shady listings. Connect directly to audited, high-speed
               furnished PGs and hostels within walking distance of Bengaluru campuses.
             </p>
 
-            <div className="mt-7 hidden space-y-3.5 lg:block">
+            <div className="mt-6 space-y-3.5 sm:mt-7">
               <div className="rounded-xl border border-white/15 bg-white/8 p-4">
                 <div className="flex items-start gap-3">
                   <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" aria-hidden="true" />
@@ -288,17 +276,37 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
             </div>
           </div>
 
-          <div className="mt-8 hidden flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-5 text-xs text-indigo-200/90 lg:flex">
-            <span className="inline-flex items-center gap-1.5">
-              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-              Encrypted Student Identity
-            </span>
-            <span>Zero Marketing Spam</span>
+          <div className="mt-6 md:mt-8">
+            <div className="md:hidden mb-4">
+              <MagneticButton
+                type="button"
+                onClick={() => {
+                  setMobileStep(1);
+                  resetScrollToTop();
+                }}
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#181548] shadow-sm hover:bg-indigo-50 transition-colors cursor-pointer"
+              >
+                <span>Next</span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </MagneticButton>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-4 text-xs text-indigo-200/90 md:pt-5">
+              <span className="inline-flex items-center gap-1.5">
+                <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                Encrypted Student Identity
+              </span>
+              <span>Zero Marketing Spam</span>
+            </div>
           </div>
         </div>
 
-        {/* Right Form Container */}
-        <div className="p-4 sm:p-8 lg:col-span-7 lg:p-10">
+        {/* Right Form Container (Hidden on mobile intro step 0; always visible on md+) */}
+        <div
+          className={`p-4 sm:p-8 lg:col-span-7 lg:p-10 ${
+            mobileStep === 0 ? 'hidden md:block' : 'block'
+          }`}
+        >
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2.5">
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
@@ -395,7 +403,18 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
                 </div>
               </div>
 
-              <div className="border-t border-slate-100 pt-4 dark:border-white/10 md:hidden">
+              <div className="flex flex-col-reverse gap-2.5 border-t border-slate-100 pt-4 dark:border-white/10 md:hidden">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileStep(0);
+                    resetScrollToTop();
+                  }}
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-white/15 dark:bg-[#12121a] dark:text-slate-200 dark:hover:bg-white/5 cursor-pointer"
+                >
+                  <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Back</span>
+                </button>
                 <MagneticButton
                   type="button"
                   onClick={handleMobileNext}
