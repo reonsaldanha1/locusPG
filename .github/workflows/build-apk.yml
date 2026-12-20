@@ -78,14 +78,25 @@ jobs:
           EOF
 
       - name: Generate Android TWA project & build signed APK
-        env:
-          BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ env.KEYSTORE_PW }}
-          BUBBLEWRAP_KEY_PASSWORD: ${{ env.KEY_PW }}
         run: |
           bubblewrap update --skipVersionUpgrade --manifest ./twa-manifest.json
-          bubblewrap build --skipPwaValidation --manifest ./twa-manifest.json
-          ls -lh app-release-signed.apk
-          cp app-release-signed.apk LOCUS-PG-beta.apk
+          echo "sdk.dir=${ANDROID_HOME}" > local.properties
+          chmod +x ./gradlew
+          ./gradlew assembleRelease --no-daemon
+
+          UNSIGNED_APK=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          echo "Found APK: $UNSIGNED_APK"
+          BUILD_TOOLS="${ANDROID_HOME}/build-tools/35.0.0"
+          "$BUILD_TOOLS/zipalign" -v -p 4 "$UNSIGNED_APK" LOCUS-PG-aligned.apk
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks android.keystore \
+            --ks-key-alias android \
+            --ks-pass "pass:${KEYSTORE_PW}" \
+            --key-pass "pass:${KEY_PW}" \
+            --out LOCUS-PG-beta.apk \
+            LOCUS-PG-aligned.apk
+          "$BUILD_TOOLS/apksigner" verify LOCUS-PG-beta.apk
+          ls -lh LOCUS-PG-beta.apk
 
       - name: Print SHA-256 certificate fingerprint
         run: |
