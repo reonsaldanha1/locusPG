@@ -107,7 +107,7 @@ export function PropertyBookingModal({
       return;
     }
     if (!studentEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(studentEmail.trim())) {
-      setError('Please enter a valid student email address.');
+      setError('Please enter a valid email address.');
       return;
     }
     if (studentPhone.length !== 10) {
@@ -553,7 +553,7 @@ export function PropertyBookingModal({
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
                     <label htmlFor="bk-email" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      Student Email <span className="text-rose-600">*</span>
+                      Email <span className="text-rose-600">*</span>
                     </label>
                     <input
                       id="bk-email"

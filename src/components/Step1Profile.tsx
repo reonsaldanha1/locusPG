@@ -377,7 +377,7 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="student-email" className="block text-sm font-semibold text-slate-800 dark:text-slate-200">
-                    Student Email
+                    Email
                   </label>
                   <input
                     id="student-email"
