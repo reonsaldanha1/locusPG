@@ -192,7 +192,7 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
     onChange({
       fullName: 'Aarav Nair',
       email: 'aarav.nair@student.edu',
-      phone: '+91 98450 11223',
+      phone: '9845011223',
       role: 'Student',
       course: 'B.E. / B.Tech — Computer Science & Engineering',
       languages: ['English', 'Kannada'],
@@ -392,14 +392,25 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
                   <label htmlFor="student-phone" className="block text-sm font-semibold text-slate-800 dark:text-slate-200">
                     Phone Number
                   </label>
-                  <input
-                    id="student-phone"
-                    type="tel"
-                    value={profile.phone}
-                    onChange={(e) => onChange({ ...profile, phone: e.target.value })}
-                    placeholder="+91 98450 00000"
-                    className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#36338B] focus:outline-none focus:ring-2 focus:ring-[#36338B]/20 dark:border-white/15 dark:bg-[#12121a] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-indigo-400"
-                  />
+                  <div className="mt-1.5 flex h-11 w-full items-center overflow-hidden rounded-xl border border-slate-200 bg-white focus-within:border-[#36338B] focus-within:ring-2 focus-within:ring-[#36338B]/20 dark:border-white/15 dark:bg-[#12121a] dark:focus-within:border-indigo-400">
+                    <span className="flex h-full items-center border-r border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-600 select-none dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
+                      +91
+                    </span>
+                    <input
+                      id="student-phone"
+                      type="tel"
+                      inputMode="numeric"
+                      maxLength={10}
+                      pattern="[0-9]{10}"
+                      value={profile.phone.replace(/\D/g, '').slice(0, 10)}
+                      onChange={(e) => {
+                        const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 10);
+                        onChange({ ...profile, phone: digitsOnly });
+                      }}
+                      placeholder="9845000000"
+                      className="h-full w-full bg-transparent px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none dark:text-white dark:placeholder:text-slate-500 tabular-nums"
+                    />
+                  </div>
                 </div>
               </div>
 

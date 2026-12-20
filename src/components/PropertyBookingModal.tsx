@@ -61,7 +61,9 @@ export function PropertyBookingModal({
   const [bookingKind, setBookingKind] = useState<BookingKind>('reserve_bed');
   const [studentName, setStudentName] = useState(studentProfile.fullName || '');
   const [studentEmail, setStudentEmail] = useState(studentProfile.email || '');
-  const [studentPhone, setStudentPhone] = useState(studentProfile.phone || '');
+  const [studentPhone, setStudentPhone] = useState(
+    (studentProfile.phone || '').replace(/\D/g, '').slice(0, 10),
+  );
   const [moveInDate, setMoveInDate] = useState(
     studentProfile.expectedMoveIn || '2026-12-01',
   );
@@ -108,8 +110,8 @@ export function PropertyBookingModal({
       setError('Please enter a valid student email address.');
       return;
     }
-    if (studentPhone.replace(/\D/g, '').length < 10) {
-      setError('Please enter a valid 10-digit phone number.');
+    if (studentPhone.length !== 10) {
+      setError('Please enter a valid 10-digit Indian mobile number.');
       return;
     }
     if (!moveInDate) {
@@ -526,14 +528,25 @@ export function PropertyBookingModal({
                     <label htmlFor="bk-phone" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                       Mobile Number <span className="text-rose-600">*</span>
                     </label>
-                    <input
-                      id="bk-phone"
-                      type="tel"
-                      value={studentPhone}
-                      onChange={(e) => setStudentPhone(e.target.value)}
-                      placeholder="+91 98450 00000"
-                      className="mt-1 h-10 w-full rounded-lg border border-slate-200 px-3 text-sm text-slate-900 focus:border-[#36338B] focus:outline-none dark:border-white/15 dark:bg-[#12121a] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-indigo-400"
-                    />
+                    <div className="mt-1 flex h-10 w-full items-center overflow-hidden rounded-lg border border-slate-200 bg-white focus-within:border-[#36338B] dark:border-white/15 dark:bg-[#12121a] dark:focus-within:border-indigo-400">
+                      <span className="flex h-full items-center border-r border-slate-200 bg-slate-50 px-2.5 text-xs font-semibold text-slate-600 select-none dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
+                        +91
+                      </span>
+                      <input
+                        id="bk-phone"
+                        type="tel"
+                        inputMode="numeric"
+                        maxLength={10}
+                        pattern="[0-9]{10}"
+                        value={studentPhone}
+                        onChange={(e) => {
+                          const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 10);
+                          setStudentPhone(digitsOnly);
+                        }}
+                        placeholder="9845000000"
+                        className="h-full w-full bg-transparent px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none dark:text-white dark:placeholder:text-slate-500 tabular-nums"
+                      />
+                    </div>
                   </div>
                 </div>
 
