@@ -11,6 +11,7 @@ import {
   Sparkles,
   Star,
 } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
 import { AMENITY_LABELS, VERIFICATION_TIER_LABELS } from '../data/locusData';
 import type { PGProperty, SharingType } from '../types/locus';
@@ -58,10 +59,15 @@ export function PropertyCard({
 }: PropertyCardProps) {
   const [imgError, setImgError] = useState(false);
   const [showBreakdown, setShowBreakdown] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
   const displayedRent = getRentForSharing(property, activeSharingFilter);
 
   return (
-    <article
+    <motion.article
+      initial={prefersReducedMotion ? undefined : { opacity: 0, y: 14 }}
+      whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: 0.28, ease: 'easeOut' }}
       data-testid={`pg-card-${property.id}`}
       onMouseEnter={() => onHoverChange?.(true)}
       onMouseLeave={() => onHoverChange?.(false)}
@@ -256,6 +262,6 @@ export function PropertyCard({
           </div>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }

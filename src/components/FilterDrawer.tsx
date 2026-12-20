@@ -1,3 +1,4 @@
+import { motion } from 'motion/react';
 import { RotateCcw, SlidersHorizontal, X } from 'lucide-react';
 import { AMENITY_LABELS, FOOD_POLICY_LABELS, VERIFICATION_TIER_LABELS } from '../data/locusData';
 import type {
@@ -109,7 +110,18 @@ export function FilterDrawer({
       aria-modal="true"
       aria-labelledby="filter-drawer-title"
     >
-      <div className="flex h-full w-full max-w-lg flex-col bg-white shadow-2xl dark:bg-[#0a0a0f] dark:border-l dark:border-white/10">
+      <motion.div
+        drag="x"
+        dragDirectionLock
+        dragConstraints={{ left: 0, right: 0 }}
+        dragElastic={{ left: 0, right: 0.45 }}
+        onDragEnd={(_, info) => {
+          if (info.offset.x > 90 || info.velocity.x > 400) {
+            onClose();
+          }
+        }}
+        className="flex h-full w-full max-w-lg flex-col bg-white shadow-2xl dark:bg-[#0a0a0f] dark:border-l dark:border-white/10"
+      >
         {/* Header */}
         <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-4 py-4 sm:px-5 dark:border-white/10">
           <div className="flex min-w-0 items-center gap-2.5">
@@ -380,7 +392,7 @@ export function FilterDrawer({
             Show {resultCount} {resultCount === 1 ? 'Property' : 'Properties'}
           </button>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
