@@ -1,3 +1,4 @@
+import { AnimatePresence, motion } from 'motion/react';
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { ComparisonModal } from './components/ComparisonModal';
 import {
@@ -567,6 +568,14 @@ export default function App() {
       />
 
       <main className="pb-20">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={!profileSaved ? 'step1' : activeTab === 'discover' && studentProfile.role === 'Worker' && !userLocation ? 'step2' : activeTab}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+          >
         {(activeTab === 'step1' || !profileSaved) && (
           <Step1Profile
             profile={studentProfile}
@@ -645,6 +654,8 @@ export default function App() {
             onExplorePGs={() => setActiveTab('discover')}
           />
         )}
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       <ComparisonModal

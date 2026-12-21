@@ -1,3 +1,4 @@
+import { motion } from 'motion/react';
 import {
   BedDouble,
   Calculator,
@@ -196,13 +197,21 @@ export function PropertyBookingModal({
   };
 
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.18 }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/55 p-3 sm:p-5 backdrop-blur-[2px] dark:bg-black/75"
       role="dialog"
       aria-modal="true"
       aria-labelledby="booking-modal-title"
     >
-      <div className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl dark:border dark:border-white/15 dark:bg-[#0a0a0f]">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+        className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl dark:border dark:border-white/15 dark:bg-[#0a0a0f]"
+      >
         {/* Header */}
         <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-5 py-4 dark:border-white/10">
           <div className="min-w-0">
@@ -364,7 +373,11 @@ export function PropertyBookingModal({
                   return (
                     <div className="space-y-2">
                       <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-white/10 dark:bg-white/5">
-                        <img
+                        <motion.img
+                          key={activeSlide.src}
+                          initial={{ opacity: 0.4, scale: 1.02 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          transition={{ duration: 0.28, ease: 'easeOut' }}
                           src={activeSlide.src}
                           alt={`${property.name} — ${activeSlide.label}`}
                           referrerPolicy="no-referrer"
@@ -776,7 +789,7 @@ export function PropertyBookingModal({
             </div>
           )}
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

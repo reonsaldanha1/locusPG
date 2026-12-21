@@ -1,3 +1,5 @@
+import { motion } from 'motion/react';
+import { AnimatedNumber } from './AnimatedNumber';
 import {
   ArrowLeft,
   Building2,
@@ -865,7 +867,7 @@ export function PartnerPortal({
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#0a0a0f]">
                   <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Active Partner PGs</p>
                   <p className="mt-2 font-mono text-3xl font-bold text-slate-900 dark:text-white tabular-nums">
-                    {metrics.activePartnerPGs}
+                    <AnimatedNumber value={metrics.activePartnerPGs} />
                   </p>
                   <p className="mt-1 text-xs font-bold text-emerald-800 dark:text-emerald-400">
                     {metrics.collegeOwnedCount} College Owned · {metrics.collegeVerifiedCount}{' '}
@@ -876,7 +878,7 @@ export function PartnerPortal({
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#0a0a0f]">
                   <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Pending Audits</p>
                   <p className="mt-2 font-mono text-3xl font-bold text-slate-900 dark:text-white tabular-nums">
-                    {metrics.pendingAudits}
+                    <AnimatedNumber value={metrics.pendingAudits} />
                   </p>
                   <p className="mt-1 text-xs font-medium text-amber-700 dark:text-amber-400">
                     Requires welfare officer sign-off
@@ -886,7 +888,7 @@ export function PartnerPortal({
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#0a0a0f]">
                   <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Avg. Audit Score</p>
                   <p className="mt-2 font-mono text-3xl font-bold text-slate-900 dark:text-white tabular-nums">
-                    {metrics.avgAuditScore}%
+                    <AnimatedNumber value={metrics.avgAuditScore} format={(v) => `${Math.round(v)}%`} />
                   </p>
                   <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
                     Safety, Wi-Fi &amp; FSSAI compliance
@@ -929,9 +931,24 @@ export function PartnerPortal({
                       </div>
                     </div>
                     <div className="mt-3 flex h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
-                      <div className="h-full bg-[#36338B] dark:bg-indigo-500" style={{ width: `${ownedPct}%` }} />
-                      <div className="h-full bg-emerald-600 dark:bg-emerald-500" style={{ width: `${verifiedPct}%` }} />
-                      <div className="h-full bg-amber-500" style={{ width: `${pendingPct}%` }} />
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={{ width: `${ownedPct}%` }}
+                        transition={{ duration: 0.5, ease: 'easeOut' }}
+                        className="h-full bg-[#36338B] dark:bg-indigo-500"
+                      />
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={{ width: `${verifiedPct}%` }}
+                        transition={{ duration: 0.55, delay: 0.08, ease: 'easeOut' }}
+                        className="h-full bg-emerald-600 dark:bg-emerald-500"
+                      />
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={{ width: `${pendingPct}%` }}
+                        transition={{ duration: 0.6, delay: 0.16, ease: 'easeOut' }}
+                        className="h-full bg-amber-500"
+                      />
                     </div>
                   </div>
                 );

@@ -1,3 +1,4 @@
+import { motion } from 'motion/react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -214,11 +215,24 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
       <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm dark:border-white/10 dark:bg-[#0a0a0f] lg:grid-cols-12 lg:items-stretch">
         {/* Left Brand Showcase Panel (Full intro page on mobile step 0; always visible on md+) */}
         <div
-          className={`relative flex-col justify-between bg-gradient-to-br from-[#14113E] via-[#241F66] to-[#36338B] p-6 text-white sm:p-8 lg:col-span-5 lg:p-10 ${
+          className={`relative overflow-hidden flex-col justify-between bg-gradient-to-br from-[#14113E] via-[#241F66] to-[#36338B] p-6 text-white sm:p-8 lg:col-span-5 lg:p-10 ${
             mobileStep === 0 ? 'flex' : 'hidden md:flex'
           }`}
         >
-          <div>
+          {/* Ambient breathing gradient glow */}
+          <motion.div
+            aria-hidden="true"
+            animate={{ opacity: [0.22, 0.42, 0.22], scale: [1, 1.12, 1] }}
+            transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+            className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-violet-400/40 blur-3xl"
+          />
+          <motion.div
+            aria-hidden="true"
+            animate={{ opacity: [0.16, 0.34, 0.16], scale: [1, 1.08, 1] }}
+            transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+            className="pointer-events-none absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-indigo-400/35 blur-3xl"
+          />
+          <div className="relative z-10">
             <p className="text-xs font-semibold tracking-wider text-indigo-200 uppercase">
               Campus Living Made Effortless
             </p>

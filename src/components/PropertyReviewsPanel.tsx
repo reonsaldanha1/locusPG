@@ -1,3 +1,4 @@
+import { motion } from 'motion/react';
 import { CheckCircle2, Send, Star } from 'lucide-react';
 import { useMemo, useState, type FormEvent } from 'react';
 
@@ -145,9 +146,11 @@ export function PropertyReviewsPanel({
               </span>
             </div>
             <div className="h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
-              <div
+              <motion.div
+                initial={{ width: 0 }}
+                animate={{ width: `${(item.score / 5) * 100}%` }}
+                transition={{ duration: 0.45, ease: 'easeOut' }}
                 className="h-full rounded-full bg-[#36338B] dark:bg-indigo-500"
-                style={{ width: `${(item.score / 5) * 100}%` }}
               />
             </div>
           </div>

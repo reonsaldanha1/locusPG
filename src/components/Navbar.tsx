@@ -1,3 +1,4 @@
+import { motion } from 'motion/react';
 import { Building2, Compass, Lock, Menu, Moon, ShieldCheck, Sun, X } from 'lucide-react';
 import { useState } from 'react';
 import type { OccupantRole } from '../types/locus';
@@ -102,7 +103,9 @@ export function Navbar({
                 <span>{item.label}</span>
                 {isLocked && <Lock className="h-3 w-3 opacity-70" aria-hidden="true" />}
                 {isActive && (
-                  <span
+                  <motion.span
+                    layoutId="navbar-active-underline"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                     aria-hidden="true"
                     className="absolute inset-x-0 -bottom-[13px] h-0.5 bg-[#36338B] dark:bg-indigo-400"
                   />

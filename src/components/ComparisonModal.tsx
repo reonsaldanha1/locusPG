@@ -1,3 +1,4 @@
+import { motion } from 'motion/react';
 import { Check, Minus, Share2, ShieldCheck, Trash2, X } from 'lucide-react';
 import { useState } from 'react';
 import { shareOrCopyLink } from '../utils/notifications';
@@ -61,13 +62,21 @@ export function ComparisonModal({
     properties.length > 0 ? Math.max(...properties.map((p) => p.auditScore)) : 0;
 
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.18 }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/55 p-4 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="compare-modal-title"
     >
-      <div className="flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-[#0a0a0f] dark:border dark:border-white/15">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+        className="flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-[#0a0a0f] dark:border dark:border-white/15"
+      >
         <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3.5 sm:px-6 sm:py-4 dark:border-white/10">
           <div className="min-w-0">
             <h2 id="compare-modal-title" className="truncate text-base sm:text-lg font-bold text-slate-900 dark:text-white">
@@ -307,7 +316,7 @@ export function ComparisonModal({
             </div>
           )}
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }
