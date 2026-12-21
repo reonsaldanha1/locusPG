@@ -2,9 +2,10 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { FadeSlideIn, ShimmerButton } from '../components/AnimatedPrimitives';
 import type { BookingRequest } from '../shared/locus';
 import { formatINR } from '../shared/housingLogic';
-import type { AppColors } from '../theme';
+import { FONTS, type AppColors } from '../theme';
 
 interface BookingsScreenProps {
   colors: AppColors;
@@ -45,52 +46,55 @@ export function BookingsScreen({
       </Text>
 
       {bookings.length === 0 ? (
+        <FadeSlideIn delay={40} offsetY={12}>
         <View style={[styles.emptyCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Ionicons name="calendar-outline" size={38} color={colors.textMuted} />
-          <Text style={{ fontSize: 15, fontWeight: '800', color: colors.text, marginTop: 10 }}>
+          <Text style={{ fontFamily: FONTS.extraBold, fontSize: 15, color: colors.text, marginTop: 10 }}>
             No bookings yet
           </Text>
-          <Text style={{ fontSize: 12, color: colors.textMuted, marginTop: 4, textAlign: 'center' }}>
+          <Text style={{ fontFamily: FONTS.regular, fontSize: 12, color: colors.textMuted, marginTop: 4, textAlign: 'center' }}>
             Explore verified PGs near your campus and reserve your room directly.
           </Text>
-          <TouchableOpacity
+          <ShimmerButton
             onPress={onExplore}
-            style={[styles.exploreBtn, { backgroundColor: colors.primary }]}
+            backgroundColor={colors.primary}
+            style={styles.exploreBtn}
           >
-            <Text style={{ fontSize: 13, fontWeight: '700', color: '#FFFFFF' }}>Browse PGs</Text>
-          </TouchableOpacity>
+            <Text style={{ fontFamily: FONTS.bold, fontSize: 13, color: '#FFFFFF' }}>Browse PGs</Text>
+          </ShimmerButton>
         </View>
+        </FadeSlideIn>
       ) : (
-        bookings.map((bk) => {
+        bookings.map((bk, idx) => {
           const cancelled = bk.status === 'cancelled';
           return (
+            <FadeSlideIn key={bk.id} delay={Math.min(idx, 5) * 60} offsetY={12}>
             <View
-              key={bk.id}
               style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}
             >
               <View style={styles.row}>
-                <Text style={{ fontSize: 11, fontWeight: '700', color: colors.accentText }}>
+                <Text style={{ fontFamily: FONTS.monoBold, fontSize: 11, color: colors.accentText }}>
                   {bk.id.toUpperCase()} · {bk.collegeCode}
                 </Text>
                 <Text
                   style={{
+                    fontFamily: FONTS.bold,
                     fontSize: 11,
-                    fontWeight: '700',
                     color: cancelled ? colors.danger : colors.success,
                   }}
                 >
                   {cancelled ? 'Cancelled' : 'Confirmed'}
                 </Text>
               </View>
-              <Text style={{ fontSize: 16, fontWeight: '800', color: colors.text, marginTop: 4 }}>
+              <Text style={{ fontFamily: FONTS.extraBold, fontSize: 16, color: colors.text, marginTop: 4 }}>
                 {bk.propertyName}
               </Text>
-              <Text style={{ fontSize: 12, color: colors.textMuted, marginTop: 2 }}>
+              <Text style={{ fontFamily: FONTS.regular, fontSize: 12, color: colors.textMuted, marginTop: 2 }}>
                 {bk.roomNumber ? `${bk.roomNumber} · ` : ''}
                 {bk.sharing} · Move-In {bk.moveInDate}
               </Text>
               <View style={[styles.footer, { borderTopColor: colors.border }]}>
-                <Text style={{ fontSize: 15, fontWeight: '800', color: colors.text }}>
+                <Text style={{ fontFamily: FONTS.monoBold, fontSize: 14, color: colors.text }}>
                   {formatINR(bk.monthlyRent)}/mo · ₹0 Brokerage
                 </Text>
                 {!cancelled && (
@@ -98,13 +102,14 @@ export function BookingsScreen({
                     onPress={() => onCancelBooking(bk.id)}
                     style={[styles.cancelBtn, { borderColor: colors.border }]}
                   >
-                    <Text style={{ fontSize: 12, fontWeight: '700', color: colors.danger }}>
+                    <Text style={{ fontFamily: FONTS.bold, fontSize: 12, color: colors.danger }}>
                       Cancel
                     </Text>
                   </TouchableOpacity>
                 )}
               </View>
             </View>
+            </FadeSlideIn>
           );
         })
       )}
@@ -160,7 +165,7 @@ export function BookingsScreen({
 }
 
 const styles = StyleSheet.create({
-  title: { fontSize: 23, fontWeight: '800', letterSpacing: -0.4 },
+  title: { fontFamily: FONTS.extraBold, fontSize: 23, letterSpacing: -0.4 },
   emptyCard: { borderRadius: 16, borderWidth: 1, padding: 28, alignItems: 'center' },
   exploreBtn: { marginTop: 14, height: 42, paddingHorizontal: 22, borderRadius: 11, justifyContent: 'center' },
   card: { borderRadius: 16, borderWidth: 1, padding: 14 },

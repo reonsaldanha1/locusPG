@@ -80,6 +80,16 @@ export const BUDGET_OPTIONS = [
   '₹22,000+/mo',
 ] as const;
 
+export const FONTS = {
+  regular: 'PlusJakartaSans_400Regular',
+  medium: 'PlusJakartaSans_500Medium',
+  semiBold: 'PlusJakartaSans_600SemiBold',
+  bold: 'PlusJakartaSans_700Bold',
+  extraBold: 'PlusJakartaSans_800ExtraBold',
+  mono: 'JetBrainsMono_500Medium',
+  monoBold: 'JetBrainsMono_600SemiBold',
+} as const;
+
 export const LIFESTYLE_TAGS = [
   'Early Bird',
   'Night Owl',

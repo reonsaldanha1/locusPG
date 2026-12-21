@@ -19,7 +19,8 @@ import type {
   OccupantRole,
   StudentProfile,
 } from '../shared/locus';
-import { BUDGET_OPTIONS, COURSES_LIST, LIFESTYLE_TAGS, type AppColors } from '../theme';
+import { FadeSlideIn, ShimmerButton } from '../components/AnimatedPrimitives';
+import { BUDGET_OPTIONS, COURSES_LIST, FONTS, LIFESTYLE_TAGS, type AppColors } from '../theme';
 
 interface ProfileScreenProps {
   colors: AppColors;
@@ -126,16 +127,22 @@ export function ProfileScreen({
       contentContainerStyle={{ padding: 16, paddingBottom: 36 }}
       keyboardShouldPersistTaps="handled"
     >
+      <FadeSlideIn offsetY={12}>
       <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
         <View style={styles.headerRow}>
-          <Text style={[styles.heading, { color: colors.primaryDark }]}>
+          <Text
+            style={[
+              styles.heading,
+              { color: colors.bg === '#000000' ? '#A78BFA' : '#2D2878' },
+            ]}
+          >
             Tell us about yourself
           </Text>
           <TouchableOpacity
             onPress={handleSample}
             style={[styles.sampleBtn, { borderColor: colors.border, backgroundColor: colors.cardAlt }]}
           >
-            <Text style={{ fontSize: 12, fontWeight: '600', color: colors.text }}>
+            <Text style={{ fontFamily: FONTS.semiBold, fontSize: 12, color: colors.text }}>
               Use sample
             </Text>
           </TouchableOpacity>
@@ -147,10 +154,10 @@ export function ProfileScreen({
         {/* Progress Bar */}
         <View style={{ marginTop: 14 }}>
           <View style={styles.progressLabels}>
-            <Text style={{ fontSize: 11, fontWeight: '600', color: colors.textMuted }}>
+            <Text style={{ fontFamily: FONTS.semiBold, fontSize: 11, color: colors.textMuted }}>
               {step === 1 ? 'Part 1 of 2 · Basic Info' : 'Part 2 of 2 · Preferences'}
             </Text>
-            <Text style={{ fontSize: 11, fontWeight: '700', color: colors.primary }}>
+            <Text style={{ fontFamily: FONTS.monoBold, fontSize: 11, color: colors.primary }}>
               {step === 1 ? '50%' : '100%'}
             </Text>
           </View>
@@ -172,7 +179,7 @@ export function ProfileScreen({
         ) : null}
 
         {step === 1 ? (
-          <View style={{ marginTop: 18, gap: 14 }}>
+          <FadeSlideIn key="step-1" delay={40} offsetY={10} style={{ marginTop: 18, gap: 14 }}>
             <View>
               <Text style={[styles.label, { color: colors.text }]}>
                 Full Name <Text style={{ color: colors.danger }}>*</Text>
@@ -233,14 +240,14 @@ export function ProfileScreen({
               </View>
             </View>
 
-            <TouchableOpacity
-              activeOpacity={0.88}
+            <ShimmerButton
               onPress={handleStep1Next}
-              style={[styles.primaryBtn, { backgroundColor: colors.primary }]}
+              backgroundColor={colors.primary}
+              style={styles.primaryBtn}
             >
               <Text style={styles.primaryBtnText}>Next</Text>
               <Ionicons name="arrow-forward" size={16} color="#FFFFFF" />
-            </TouchableOpacity>
+            </ShimmerButton>
 
             {onBackToWelcome && (
               <TouchableOpacity
@@ -248,12 +255,12 @@ export function ProfileScreen({
                 style={[styles.secondaryBtn, { borderColor: colors.border, backgroundColor: colors.card }]}
               >
                 <Ionicons name="arrow-back" size={15} color={colors.text} />
-                <Text style={{ fontSize: 13, fontWeight: '600', color: colors.text }}>Back</Text>
+                <Text style={{ fontFamily: FONTS.semiBold, fontSize: 13, color: colors.text }}>Back</Text>
               </TouchableOpacity>
             )}
-          </View>
+          </FadeSlideIn>
         ) : (
-          <View style={{ marginTop: 18, gap: 16 }}>
+          <FadeSlideIn key="step-2" delay={40} offsetY={10} style={{ marginTop: 18, gap: 16 }}>
             <View>
               <Text style={[styles.label, { color: colors.text }]}>
                 I am a <Text style={{ color: colors.danger }}>*</Text>
@@ -440,10 +447,10 @@ export function ProfileScreen({
               </View>
             </View>
 
-            <TouchableOpacity
-              activeOpacity={0.88}
+            <ShimmerButton
               onPress={handleFinalSubmit}
-              style={[styles.primaryBtn, { backgroundColor: colors.primary }]}
+              backgroundColor={colors.primary}
+              style={styles.primaryBtn}
             >
               <Text style={styles.primaryBtnText}>
                 {(profile.role ?? 'Student') === 'Worker'
@@ -451,20 +458,21 @@ export function ProfileScreen({
                   : 'Save & Select College'}
               </Text>
               <Ionicons name="arrow-forward" size={16} color="#FFFFFF" />
-            </TouchableOpacity>
+            </ShimmerButton>
 
             <TouchableOpacity
               onPress={() => setStep(1)}
               style={[styles.secondaryBtn, { borderColor: colors.border, backgroundColor: colors.card }]}
             >
               <Ionicons name="arrow-back" size={15} color={colors.text} />
-              <Text style={{ fontSize: 13, fontWeight: '600', color: colors.text }}>
+              <Text style={{ fontFamily: FONTS.semiBold, fontSize: 13, color: colors.text }}>
                 Back to Basic Info
               </Text>
             </TouchableOpacity>
-          </View>
+          </FadeSlideIn>
         )}
       </View>
+      </FadeSlideIn>
 
       {/* Course Picker Modal */}
       <Modal visible={courseModalOpen} transparent animationType="slide">
@@ -514,15 +522,15 @@ export function ProfileScreen({
 const styles = StyleSheet.create({
   card: { borderRadius: 18, borderWidth: 1, padding: 18 },
   headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
-  heading: { fontSize: 23, fontWeight: '800', letterSpacing: -0.4, flex: 1 },
+  heading: { fontFamily: FONTS.extraBold, fontSize: 24, letterSpacing: -0.5, flex: 1 },
   sampleBtn: { borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8 },
-  sub: { marginTop: 4, fontSize: 13, lineHeight: 19 },
+  sub: { marginTop: 4, fontFamily: FONTS.regular, fontSize: 13, lineHeight: 19 },
   progressLabels: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 6 },
   progressTrack: { flexDirection: 'row', gap: 6 },
   progressSeg: { flex: 1, height: 6, borderRadius: 99 },
   errorBox: { marginTop: 12, borderWidth: 1, borderRadius: 10, padding: 10, backgroundColor: 'rgba(225,29,72,0.08)' },
-  label: { fontSize: 13, fontWeight: '700', marginBottom: 6 },
-  input: { height: 46, borderWidth: 1, borderRadius: 12, paddingHorizontal: 14, fontSize: 14 },
+  label: { fontFamily: FONTS.bold, fontSize: 13, marginBottom: 6 },
+  input: { height: 46, borderWidth: 1, borderRadius: 12, paddingHorizontal: 14, fontFamily: FONTS.regular, fontSize: 14 },
   phoneWrap: { height: 46, borderWidth: 1, borderRadius: 12, flexDirection: 'row', overflow: 'hidden' },
   phonePrefix: { paddingHorizontal: 12, justifyContent: 'center', borderRightWidth: 1 },
   row2: { flexDirection: 'row', gap: 10 },
@@ -557,7 +565,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 8,
   },
-  primaryBtnText: { fontSize: 14, fontWeight: '700', color: '#FFFFFF' },
+  primaryBtnText: { fontFamily: FONTS.bold, fontSize: 14, color: '#FFFFFF' },
   secondaryBtn: {
     height: 44,
     borderRadius: 12,

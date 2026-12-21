@@ -1,9 +1,29 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {
+  JetBrainsMono_500Medium,
+  JetBrainsMono_600SemiBold,
+} from '@expo-google-fonts/jetbrains-mono';
+import {
+  PlusJakartaSans_400Regular,
+  PlusJakartaSans_500Medium,
+  PlusJakartaSans_600SemiBold,
+  PlusJakartaSans_700Bold,
+  PlusJakartaSans_800ExtraBold,
+} from '@expo-google-fonts/plus-jakarta-sans';
 import { Ionicons } from '@expo/vector-icons';
+import { useFonts } from 'expo-font';
 import * as Haptics from 'expo-haptics';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import {
+  Animated,
+  Easing,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  useWindowDimensions,
+} from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { BookingsScreen } from './src/screens/BookingsScreen';
 import { CollegeScreen } from './src/screens/CollegeScreen';
@@ -12,7 +32,7 @@ import { StaysScreen } from './src/screens/StaysScreen';
 import { WelcomeScreen } from './src/screens/WelcomeScreen';
 import { COLLEGES, SEED_PROPERTIES } from './src/shared/locusData';
 import type { BookingRequest, StudentProfile } from './src/shared/locus';
-import { DARK_COLORS, LIGHT_COLORS } from './src/theme';
+import { DARK_COLORS, FONTS, LIGHT_COLORS } from './src/theme';
 
 type TabId = 'profile' | 'college' | 'stays' | 'bookings';
 
@@ -34,6 +54,17 @@ const INITIAL_PROFILE: StudentProfile = {
 const STORAGE_KEY = 'locus_native_state_v1';
 
 function MainApp() {
+  const [fontsLoaded, fontError] = useFonts({
+    PlusJakartaSans_400Regular,
+    PlusJakartaSans_500Medium,
+    PlusJakartaSans_600SemiBold,
+    PlusJakartaSans_700Bold,
+    PlusJakartaSans_800ExtraBold,
+    JetBrainsMono_500Medium,
+    JetBrainsMono_600SemiBold,
+  });
+
+  const { width: screenWidth } = useWindowDimensions();
   const [ready, setReady] = useState(false);
   const [showWelcome, setShowWelcome] = useState(true);
   const [tab, setTab] = useState<TabId>('profile');
@@ -44,8 +75,48 @@ function MainApp() {
   const [savedIds, setSavedIds] = useState<string[]>([]);
   const [bookings, setBookings] = useState<BookingRequest[]>([]);
 
+  const screenFade = useRef(new Animated.Value(1)).current;
+  const screenSlide = useRef(new Animated.Value(0)).current;
+  const indicatorX = useRef(new Animated.Value(0)).current;
+
   const colors = theme === 'dark' ? DARK_COLORS : LIGHT_COLORS;
   const selectedCollege = COLLEGES.find((c) => c.id === collegeId) ?? COLLEGES[0];
+
+  const tabs: { id: TabId; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
+    { id: 'profile', label: 'Profile', icon: 'person-outline' },
+    { id: 'college', label: 'College', icon: 'school-outline' },
+    { id: 'stays', label: 'PGs', icon: 'business-outline' },
+    { id: 'bookings', label: 'Bookings', icon: 'calendar-outline' },
+  ];
+
+  // Animate active tab indicator & screen transition
+  useEffect(() => {
+    const idx = Math.max(0, tabs.findIndex((t) => t.id === tab));
+    const tabWidth = screenWidth / tabs.length;
+    Animated.spring(indicatorX, {
+      toValue: idx * tabWidth,
+      stiffness: 360,
+      damping: 30,
+      useNativeDriver: true,
+    }).start();
+
+    screenFade.setValue(0);
+    screenSlide.setValue(10);
+    Animated.parallel([
+      Animated.timing(screenFade, {
+        toValue: 1,
+        duration: 240,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: true,
+      }),
+      Animated.timing(screenSlide, {
+        toValue: 0,
+        duration: 240,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: true,
+      }),
+    ]).start();
+  }, [tab, screenWidth]);
 
   // Hydrate persisted state from AsyncStorage on startup
   useEffect(() => {
@@ -90,7 +161,7 @@ function MainApp() {
     setTab(nextTab);
   };
 
-  if (!ready) {
+  if (!ready || (!fontsLoaded && !fontError)) {
     return (
       <View style={[styles.splash, { backgroundColor: '#14113E' }]}>
         <Text style={styles.splashText}>LOCUS</Text>
@@ -107,12 +178,7 @@ function MainApp() {
     );
   }
 
-  const tabs: { id: TabId; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
-    { id: 'profile', label: 'Profile', icon: 'person-outline' },
-    { id: 'college', label: 'College', icon: 'school-outline' },
-    { id: 'stays', label: 'PGs', icon: 'business-outline' },
-    { id: 'bookings', label: 'Bookings', icon: 'calendar-outline' },
-  ];
+  const tabWidth = screenWidth / tabs.length;
 
   return (
     <SafeAreaView style={[styles.root, { backgroundColor: colors.card }]} edges={['top', 'bottom']}>
@@ -143,7 +209,14 @@ function MainApp() {
       </View>
 
       {/* Active Screen */}
-      <View style={{ flex: 1, backgroundColor: colors.bg }}>
+      <Animated.View
+        style={{
+          flex: 1,
+          backgroundColor: colors.bg,
+          opacity: screenFade,
+          transform: [{ translateY: screenSlide }],
+        }}
+      >
         {(tab === 'profile' || !profileSaved) && (
           <ProfileScreen
             colors={colors}
@@ -194,10 +267,22 @@ function MainApp() {
             onExplore={() => setTab('stays')}
           />
         )}
-      </View>
+      </Animated.View>
 
-      {/* Native Bottom Tab Bar */}
+      {/* Native Bottom Tab Bar with Sliding Active Indicator */}
       <View style={[styles.tabBar, { backgroundColor: colors.tabBar, borderTopColor: colors.border }]}>
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            styles.tabIndicator,
+            {
+              width: tabWidth,
+              transform: [{ translateX: indicatorX }],
+            },
+          ]}
+        >
+          <View style={[styles.tabIndicatorPill, { backgroundColor: colors.primary }]} />
+        </Animated.View>
         {tabs.map((item) => {
           const active = tab === item.id;
           const locked = !profileSaved && item.id !== 'profile';
@@ -216,8 +301,8 @@ function MainApp() {
               />
               <Text
                 style={{
+                  fontFamily: active ? FONTS.extraBold : FONTS.semiBold,
                   fontSize: 11,
-                  fontWeight: active ? '800' : '600',
                   marginTop: 3,
                   opacity: locked ? 0.45 : 1,
                   color: locked ? colors.textMuted : active ? colors.primary : colors.textMuted,
@@ -243,7 +328,7 @@ export default function App() {
 
 const styles = StyleSheet.create({
   splash: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  splashText: { fontSize: 32, fontWeight: '900', color: '#FFFFFF', letterSpacing: 1 },
+  splashText: { fontFamily: FONTS.extraBold, fontSize: 32, color: '#FFFFFF', letterSpacing: 1 },
   root: { flex: 1 },
   header: {
     height: 56,
@@ -255,7 +340,7 @@ const styles = StyleSheet.create({
   },
   brandRow: { flexDirection: 'row', alignItems: 'center', gap: 9 },
   logoBox: { width: 32, height: 32, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
-  brandText: { fontSize: 18, fontWeight: '800', letterSpacing: -0.4 },
+  brandText: { fontFamily: FONTS.extraBold, fontSize: 18, letterSpacing: -0.4 },
   themeBtn: {
     width: 38,
     height: 38,
@@ -265,11 +350,24 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   tabBar: {
+    position: 'relative',
     height: 62,
     borderTopWidth: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-around',
+  },
+  tabIndicator: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    alignItems: 'center',
+  },
+  tabIndicatorPill: {
+    width: 32,
+    height: 3,
+    borderBottomLeftRadius: 3,
+    borderBottomRightRadius: 3,
   },
   tabItem: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 6 },
 });

@@ -9,9 +9,10 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import { FadeSlideIn, ShimmerButton } from '../components/AnimatedPrimitives';
 import { COLLEGES } from '../shared/locusData';
 import type { College } from '../shared/locus';
-import type { AppColors } from '../theme';
+import { FONTS, type AppColors } from '../theme';
 
 interface CollegeScreenProps {
   colors: AppColors;
@@ -38,9 +39,10 @@ export function CollegeScreen({
     );
   }, [query]);
 
-  const renderCollege = ({ item }: { item: College }) => {
+  const renderCollege = ({ item, index }: { item: College; index: number }) => {
     const active = item.id === selectedCollegeId;
     return (
+      <FadeSlideIn delay={Math.min(index, 6) * 45} offsetY={12}>
       <TouchableOpacity
         activeOpacity={0.85}
         onPress={() => {
@@ -77,6 +79,7 @@ export function CollegeScreen({
           {active && <Ionicons name="checkmark" size={14} color="#FFFFFF" />}
         </View>
       </TouchableOpacity>
+      </FadeSlideIn>
     );
   };
 
@@ -121,17 +124,14 @@ export function CollegeScreen({
         showsVerticalScrollIndicator={false}
       />
 
-      <TouchableOpacity
-        activeOpacity={0.88}
-        onPress={() => {
-          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-          onContinue();
-        }}
-        style={[styles.continueBtn, { backgroundColor: colors.primary }]}
+      <ShimmerButton
+        onPress={onContinue}
+        backgroundColor={colors.primary}
+        style={styles.continueBtn}
       >
         <Text style={styles.continueText}>Explore Verified PGs</Text>
         <Ionicons name="arrow-forward" size={17} color="#FFFFFF" />
-      </TouchableOpacity>
+      </ShimmerButton>
     </View>
   );
 }
@@ -148,8 +148,8 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     marginBottom: 12,
   },
-  title: { fontSize: 23, fontWeight: '800', letterSpacing: -0.4 },
-  sub: { marginTop: 4, fontSize: 13, marginBottom: 14 },
+  title: { fontFamily: FONTS.extraBold, fontSize: 23, letterSpacing: -0.4 },
+  sub: { marginTop: 4, fontFamily: FONTS.regular, fontSize: 13, marginBottom: 14 },
   searchBox: {
     height: 46,
     borderWidth: 1,
@@ -169,10 +169,10 @@ const styles = StyleSheet.create({
     padding: 14,
   },
   topRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4 },
-  codeBadge: { fontSize: 11, fontWeight: '800' },
-  area: { fontSize: 11 },
-  name: { fontSize: 14, fontWeight: '700' },
-  meta: { marginTop: 2, fontSize: 11 },
+  codeBadge: { fontFamily: FONTS.monoBold, fontSize: 11 },
+  area: { fontFamily: FONTS.regular, fontSize: 11 },
+  name: { fontFamily: FONTS.bold, fontSize: 14 },
+  meta: { marginTop: 2, fontFamily: FONTS.regular, fontSize: 11 },
   radio: {
     width: 24,
     height: 24,
@@ -190,5 +190,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 8,
   },
-  continueText: { fontSize: 14, fontWeight: '800', color: '#FFFFFF' },
+  continueText: { fontFamily: FONTS.extraBold, fontSize: 14, color: '#FFFFFF' },
 });
