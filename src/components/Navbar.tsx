@@ -18,7 +18,7 @@ interface NavbarProps {
   compareCount: number;
   onOpenCompare: () => void;
   theme: 'dark' | 'light';
-  onToggleTheme: () => void;
+  onToggleTheme: (event?: React.MouseEvent<HTMLElement>) => void;
   profileSaved?: boolean;
 }
 
@@ -145,16 +145,24 @@ export function Navbar({
           <ClerkNavbarAuth />
           <MagneticButton
             type="button"
-            onClick={onToggleTheme}
+            onClick={(e) => onToggleTheme(e)}
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             title={theme === 'dark' ? 'Switch to light mode' : 'Switch to AMOLED dark mode'}
             className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:border-[#36338B]/40 hover:text-[#36338B] dark:border-white/15 dark:bg-[#0a0a0f] dark:text-amber-300 dark:hover:border-indigo-400/50 dark:hover:bg-white/5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#36338B] dark:focus-visible:ring-indigo-400"
           >
-            {theme === 'dark' ? (
-              <Sun className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Moon className="h-4 w-4" aria-hidden="true" />
-            )}
+            <motion.span
+              key={theme}
+              initial={{ rotate: -65, scale: 0.65, opacity: 0 }}
+              animate={{ rotate: 0, scale: 1, opacity: 1 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+              className="inline-flex items-center justify-center"
+            >
+              {theme === 'dark' ? (
+                <Sun className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Moon className="h-4 w-4" aria-hidden="true" />
+              )}
+            </motion.span>
           </MagneticButton>
 
           <MagneticButton

@@ -40,7 +40,7 @@ interface PartnerPortalProps {
   properties: PGProperty[];
   bookings: BookingRequest[];
   theme: 'dark' | 'light';
-  onToggleTheme: () => void;
+  onToggleTheme: (event?: React.MouseEvent<HTMLElement>) => void;
   onAuthenticated: (token: string, partner: PartnerUser) => void;
   onLogout: () => void;
   onExitPortal: () => void;
@@ -438,7 +438,7 @@ export function PartnerPortal({
             <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
-                onClick={onToggleTheme}
+                onClick={(e) => onToggleTheme(e)}
                 aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-white/15 dark:bg-black dark:text-amber-300 dark:hover:bg-white/5 cursor-pointer"
               >
@@ -841,7 +841,7 @@ export function PartnerPortal({
             <div className="flex items-center gap-2.5 shrink-0">
               <button
                 type="button"
-                onClick={onToggleTheme}
+                onClick={(e) => onToggleTheme(e)}
                 aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-white/15 dark:bg-black dark:text-amber-300 dark:hover:bg-white/5 cursor-pointer"
               >

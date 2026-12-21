@@ -25,6 +25,7 @@ import type {
 } from './types/locus';
 import { computeBudgetMaxRent, createDefaultFilters } from './utils/housingLogic';
 import { resetScrollToTop } from './utils/scrollToTop';
+import { runThemeWaveTransition } from './utils/themeWave';
 
 const INITIAL_PROFILE: StudentProfile = {
   fullName: '',
@@ -163,7 +164,18 @@ export default function App() {
     }
   }, [theme]);
 
-  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  const toggleTheme = (event?: React.MouseEvent<HTMLElement>) => {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    runThemeWaveTransition(
+      nextTheme,
+      () => {
+        document.documentElement.classList.toggle('dark', nextTheme === 'dark');
+        document.documentElement.style.colorScheme = nextTheme;
+        setTheme(nextTheme);
+      },
+      event,
+    );
+  };
 
   // Partner Auth State
   const [partnerToken, setPartnerToken] = useState<string | null>(() => {

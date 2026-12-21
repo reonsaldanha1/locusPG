@@ -119,6 +119,86 @@
   }
 }
 
+/* Theme Toggle Wave Transition (Desktop + Mobile GPU-composited) */
+.theme-wave-active::view-transition-old(root),
+.theme-wave-active::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  will-change: clip-path;
+}
+
+.theme-wave-active::view-transition-old(root) {
+  z-index: 1;
+}
+
+.theme-wave-active::view-transition-new(root) {
+  z-index: 2;
+}
+
+.theme-wave-active *,
+.theme-wave-active *::before,
+.theme-wave-active *::after {
+  transition: none !important;
+}
+
+/* Luminous wave crest ring synced with the expanding clip-path */
+.locus-theme-wave {
+  position: fixed;
+  z-index: 99999;
+  border-radius: 9999px;
+  pointer-events: none;
+  transform: scale(0);
+  opacity: 0.9;
+  will-change: transform, opacity;
+  animation: locus-wave-crest var(--wave-duration, 620ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.locus-theme-wave.is-to-dark {
+  border: 2.5px solid rgba(129, 140, 248, 0.7);
+  background: radial-gradient(
+    circle,
+    rgba(99, 102, 241, 0) 64%,
+    rgba(99, 102, 241, 0.22) 92%,
+    rgba(167, 139, 250, 0.42) 100%
+  );
+}
+
+.locus-theme-wave.is-to-light {
+  border: 2.5px solid rgba(251, 191, 36, 0.7);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0) 64%,
+    rgba(129, 140, 248, 0.16) 90%,
+    rgba(251, 191, 36, 0.38) 100%
+  );
+}
+
+@keyframes locus-wave-crest {
+  0% {
+    transform: scale(0.02);
+    opacity: 0.95;
+  }
+  70% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.06);
+    opacity: 0;
+  }
+}
+
+/* Fallback smooth wash for browsers without View Transitions API */
+.theme-wave-fallback,
+.theme-wave-fallback body,
+.theme-wave-fallback header,
+.theme-wave-fallback main,
+.theme-wave-fallback section,
+.theme-wave-fallback article {
+  transition: background-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
