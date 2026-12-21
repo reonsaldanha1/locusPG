@@ -72,8 +72,8 @@ export function Step2WorkerLocation({
           onClick={onBack}
           className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-700 shadow-xs hover:border-[#36338B]/40 hover:text-[#36338B] dark:border-white/15 dark:bg-[#12121a] dark:text-slate-200 dark:hover:border-indigo-400 dark:hover:text-indigo-300 transition-colors cursor-pointer"
         >
+          <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>Back to Profile Setup</span>
-          <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         </button>
       </div>
 

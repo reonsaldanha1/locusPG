@@ -140,10 +140,10 @@ export function Step3Discovery({
               <button
                 type="button"
                 onClick={onChangeCollege}
-                className="inline-flex items-center gap-1 font-semibold text-[#36338B] dark:text-indigo-400 hover:underline cursor-pointer"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 shadow-xs hover:border-[#36338B]/40 hover:text-[#36338B] dark:border-white/15 dark:bg-[#12121a] dark:text-slate-200 dark:hover:border-indigo-400 dark:hover:text-indigo-300 transition-colors cursor-pointer"
               >
-                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                {isWorkerLocationMode ? 'Change Location' : 'Change College'}
+                <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>{isWorkerLocationMode ? 'Change Location' : 'Change College'}</span>
               </button>
               <span className="text-slate-300 dark:text-slate-600" aria-hidden="true">
                 ·
