@@ -428,7 +428,7 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
                   onClick={handleMobileNext}
                   className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#36338B] px-5 py-3 text-sm font-semibold text-white hover:bg-[#29266E] dark:bg-indigo-600 dark:hover:bg-indigo-500 transition-colors cursor-pointer"
                 >
-                  <span>Next: Preferences</span>
+                  <span>Next</span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </MagneticButton>
               </div>
