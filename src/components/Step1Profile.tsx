@@ -191,12 +191,12 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
   const handleFillSample = () => {
     setErrors({});
     onChange({
-      fullName: 'Aarav Nair',
-      email: 'aarav.nair@student.edu',
-      phone: '9845011223',
+      fullName: 'Reon Saldanha',
+      email: '24261reon@gmail.com',
+      phone: '7795876246',
       role: 'Student',
-      course: 'B.E. / B.Tech — Computer Science & Engineering',
-      languages: ['English', 'Kannada'],
+      course: 'B.E. / B.Tech — CSE (AIML)',
+      languages: ['Hindi', 'English', 'Kannada'],
       lifestyles: ['Early Bird', 'Quiet Study'],
       gender: 'Male',
       lookingFor: ['PG', 'Hostel'],
