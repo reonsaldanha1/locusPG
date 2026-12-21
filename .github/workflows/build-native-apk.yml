@@ -1,0 +1,76 @@
+name: Build Native React Native APK (Beta Release)
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v2.0.0-native-beta.1)'
+        required: true
+        default: 'v2.0.0-native-beta.1'
+  push:
+    tags:
+      - 'v*-native-*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-native-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Java (JDK 17)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install mobile dependencies
+        working-directory: mobile
+        run: npm install --legacy-peer-deps
+
+      - name: Generate native Android project via Expo prebuild
+        working-directory: mobile
+        run: npx expo prebuild --platform android --no-install --non-interactive
+
+      - name: Build native Android APK with Gradle (Hermes Release)
+        working-directory: mobile/android
+        run: |
+          echo "sdk.dir=${ANDROID_HOME}" > local.properties
+          chmod +x ./gradlew
+          ./gradlew assembleRelease --no-daemon
+          APK_PATH=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          echo "Built APK: $APK_PATH"
+          cp "$APK_PATH" ../../LOCUS-PG-native-beta.apk
+          ls -lh ../../LOCUS-PG-native-beta.apk
+
+      - name: Upload Native APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LOCUS-PG-native-beta-apk
+          path: LOCUS-PG-native-beta.apk
+
+      - name: Publish Native Beta Release on GitHub
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          if [ -z "$TAG" ] || [ "$TAG" = "main" ]; then
+            TAG="v2.0.0-native-beta.1"
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" LOCUS-PG-native-beta.apk --clobber
+          else
+            gh release create "$TAG" LOCUS-PG-native-beta.apk \
+              --title "LOCUS PG $TAG (Dedicated React Native Android APK)" \
+              --notes "Dedicated native Android app built with React Native + Expo (TypeScript + Hermes engine). Includes native bottom tabs, Welcome & 2-step Profile wizard, campus selector, FlatList PG discovery, native booking modal, Move-In Checklist, haptics, and light/AMOLED dark themes." \
+              --prerelease
+          fi

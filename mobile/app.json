@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "LOCUS",
+    "slug": "locus-pg",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#14113E"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.vercel.locuspg.native"
+    },
+    "android": {
+      "package": "app.vercel.locuspg.native",
+      "adaptiveIcon": {
+        "backgroundColor": "#36338B",
+        "foregroundImage": "./assets/adaptive-icon.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-asset"
+    ]
+  }
+}
