@@ -66,16 +66,15 @@ export function Step2WorkerLocation({
 
   return (
     <section className="mx-auto max-w-[1100px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div className="mb-4 flex items-center justify-start">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 font-medium text-slate-600 hover:text-[#36338B] dark:text-slate-400 dark:hover:text-indigo-400 transition-colors cursor-pointer"
+          className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-700 shadow-xs hover:border-[#36338B]/40 hover:text-[#36338B] dark:border-white/15 dark:bg-[#12121a] dark:text-slate-200 dark:hover:border-indigo-400 dark:hover:text-indigo-300 transition-colors cursor-pointer"
         >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          Back to Profile Setup
+          <span>Back to Profile Setup</span>
+          <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         </button>
-        <span>Step 2 of 2 · Location &amp; Nearby PGs</span>
       </div>
 
       <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#0a0a0f] sm:p-8">
