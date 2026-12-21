@@ -10,6 +10,7 @@ on:
   push:
     tags:
       - 'v*-beta*'
+      - '!v*-native-*'
 
 permissions:
   contents: write
