@@ -655,7 +655,7 @@ export function PropertyBookingModal({
                       type="text"
                       value={studentName}
                       onChange={(e) => setStudentName(e.target.value)}
-                      placeholder="Full name"
+                      placeholder="Reon Saldanha"
                       className="mt-1 h-10 w-full rounded-lg border border-slate-200 px-3 text-sm text-slate-900 focus:border-[#36338B] focus:outline-none dark:border-white/15 dark:bg-[#12121a] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-indigo-400"
                     />
                   </div>
@@ -678,7 +678,7 @@ export function PropertyBookingModal({
                           const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 10);
                           setStudentPhone(digitsOnly);
                         }}
-                        placeholder="9845000000"
+                        placeholder="7795876246"
                         className="h-full w-full bg-transparent px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none dark:text-white dark:placeholder:text-slate-500 tabular-nums"
                       />
                     </div>
@@ -695,7 +695,7 @@ export function PropertyBookingModal({
                       type="email"
                       value={studentEmail}
                       onChange={(e) => setStudentEmail(e.target.value)}
-                      placeholder="student@college.edu"
+                      placeholder="24261reon@gmail.com"
                       className="mt-1 h-10 w-full rounded-lg border border-slate-200 px-3 text-sm text-slate-900 focus:border-[#36338B] focus:outline-none dark:border-white/15 dark:bg-[#12121a] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-indigo-400"
                     />
                   </div>

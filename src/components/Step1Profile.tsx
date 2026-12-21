@@ -373,7 +373,7 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
                     onChange({ ...profile, fullName: e.target.value });
                     if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: '' }));
                   }}
-                  placeholder="e.g. Aarav Nair"
+                  placeholder="e.g. Reon Saldanha"
                   className={`mt-1.5 h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#36338B] focus:outline-none focus:ring-2 focus:ring-[#36338B]/20 dark:bg-[#12121a] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-indigo-400 ${
                     errors.fullName ? 'border-rose-500' : 'border-slate-200 dark:border-white/15'
                   }`}
@@ -395,7 +395,7 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
                     type="email"
                     value={profile.email}
                     onChange={(e) => onChange({ ...profile, email: e.target.value })}
-                    placeholder="name@college.edu"
+                    placeholder="24261reon@gmail.com"
                     className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#36338B] focus:outline-none focus:ring-2 focus:ring-[#36338B]/20 dark:border-white/15 dark:bg-[#12121a] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-indigo-400"
                   />
                 </div>
@@ -418,7 +418,7 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
                         const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 10);
                         onChange({ ...profile, phone: digitsOnly });
                       }}
-                      placeholder="9845000000"
+                      placeholder="7795876246"
                       className="h-full w-full bg-transparent px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none dark:text-white dark:placeholder:text-slate-500 tabular-nums"
                     />
                   </div>
