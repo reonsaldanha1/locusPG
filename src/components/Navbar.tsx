@@ -1,6 +1,6 @@
-import { motion } from 'motion/react';
+import { motion, useScroll, useSpring } from 'motion/react';
 import { Building2, Compass, Lock, Menu, Moon, ShieldCheck, Sun, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { OccupantRole } from '../types/locus';
 import { ClerkNavbarAuth } from './ClerkAuthControls';
 import { MagneticButton } from './MagneticButton';
@@ -35,6 +35,19 @@ export function Navbar({
   profileSaved = true,
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 260,
+    damping: 34,
+    restDelta: 0.001,
+  });
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 12);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const navItems: { id: StudentNavTab; label: string }[] = [
     { id: 'step1', label: 'Profile' },
@@ -63,7 +76,19 @@ export function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur-sm dark:border-white/10 dark:bg-black/95">
+    <header
+      className={`sticky top-0 z-40 border-b backdrop-blur-md transition-all duration-200 ${
+        isScrolled
+          ? 'border-slate-200 bg-white/90 shadow-sm dark:border-white/15 dark:bg-black/85'
+          : 'border-slate-200/80 bg-white/95 dark:border-white/10 dark:bg-black/95'
+      }`}
+    >
+      {/* Top 2px violet scroll progress indicator */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: smoothProgress, transformOrigin: '0% 50%' }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-[#36338B] via-violet-500 to-indigo-400"
+      />
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Single-element Brand Wordmark */}
         <button

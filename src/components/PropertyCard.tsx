@@ -63,6 +63,11 @@ export function PropertyCard({
   const [imgError, setImgError] = useState(false);
   const [showBreakdown, setShowBreakdown] = useState(false);
   const [shareFeedback, setShareFeedback] = useState<'idle' | 'done'>('idle');
+  const [spotlight, setSpotlight] = useState<{ x: number; y: number; active: boolean }>({
+    x: 0,
+    y: 0,
+    active: false,
+  });
   const prefersReducedMotion = useReducedMotion();
   const displayedRent = getRentForSharing(property, activeSharingFilter);
   const mapsDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
@@ -91,23 +96,45 @@ export function PropertyCard({
       transition={{ duration: 0.28, ease: 'easeOut' }}
       data-testid={`pg-card-${property.id}`}
       onMouseEnter={() => onHoverChange?.(true)}
-      onMouseLeave={() => onHoverChange?.(false)}
-      className={`overflow-hidden rounded-2xl border bg-white transition-all dark:bg-[#0a0a0f] ${
+      onMouseLeave={() => {
+        onHoverChange?.(false);
+        setSpotlight((prev) => ({ ...prev, active: false }));
+      }}
+      onPointerMove={(e) => {
+        if (e.pointerType !== 'mouse' || prefersReducedMotion) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        setSpotlight({
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top,
+          active: true,
+        });
+      }}
+      className={`group relative overflow-hidden rounded-2xl border bg-white transition-all dark:bg-[#0a0a0f] ${
         isSelectedOnMap
           ? 'border-[#36338B] ring-2 ring-[#36338B]/20 shadow-sm dark:border-indigo-400 dark:ring-indigo-500/25'
           : 'border-slate-200/90 hover:border-slate-300 dark:border-white/10 dark:hover:border-white/20'
       }`}
     >
-      <div className="grid grid-cols-1 sm:grid-cols-12">
+      {/* Subtle cursor spotlight glow on desktop hover */}
+      {spotlight.active && !prefersReducedMotion && (
+        <div
+          aria-hidden="true"
+          style={{
+            background: `radial-gradient(280px circle at ${spotlight.x}px ${spotlight.y}px, rgba(99, 102, 241, 0.10), transparent 65%)`,
+          }}
+          className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-200"
+        />
+      )}
+      <div className="relative z-10 grid grid-cols-1 sm:grid-cols-12">
         {/* Property Image */}
-        <div className="relative aspect-[4/3] sm:col-span-5 sm:aspect-auto sm:min-h-[210px] bg-slate-100 dark:bg-white/5">
+        <div className="relative aspect-[4/3] overflow-hidden sm:col-span-5 sm:aspect-auto sm:min-h-[210px] bg-slate-100 dark:bg-white/5">
           {!imgError ? (
             <img
               src={property.imageUrl}
               alt={`${property.name} interior`}
               referrerPolicy="no-referrer"
               onError={() => setImgError(true)}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
             />
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 p-4 text-center text-slate-500 dark:from-[#0f0f17] dark:to-[#161622] dark:text-slate-400">
@@ -116,9 +143,10 @@ export function PropertyCard({
             </div>
           )}
 
-          {/* Save Bookmark Button */}
-          <button
+          {/* Save Bookmark Button with pop burst */}
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.85 }}
             onClick={onToggleSave}
             aria-label={isSaved ? `Remove ${property.name} from saved` : `Save ${property.name}`}
             aria-pressed={isSaved}
@@ -128,8 +156,18 @@ export function PropertyCard({
                 : 'border-white/70 bg-white/90 text-slate-700 hover:bg-white dark:border-white/20 dark:bg-black/80 dark:text-slate-200 dark:hover:bg-black'
             }`}
           >
+            {isSaved && !prefersReducedMotion && (
+              <motion.span
+                key="burst"
+                aria-hidden="true"
+                initial={{ scale: 0.6, opacity: 0.8 }}
+                animate={{ scale: 1.9, opacity: 0 }}
+                transition={{ duration: 0.45, ease: 'easeOut' }}
+                className="pointer-events-none absolute inset-0 rounded-lg border-2 border-[#36338B] dark:border-indigo-400"
+              />
+            )}
             <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-current' : ''}`} />
-          </button>
+          </motion.button>
         </div>
 
         {/* Property Details */}
@@ -305,7 +343,7 @@ export function PropertyCard({
               <MagneticButton
                 type="button"
                 onClick={onOpenBooking}
-                className="inline-flex h-10 items-center justify-center rounded-lg bg-[#36338B] px-4 text-xs font-semibold text-white hover:bg-[#29266E] dark:bg-indigo-600 dark:hover:bg-indigo-500 transition-colors cursor-pointer whitespace-nowrap"
+                className="btn-shimmer inline-flex h-10 items-center justify-center rounded-lg bg-[#36338B] px-4 text-xs font-semibold text-white hover:bg-[#29266E] dark:bg-indigo-600 dark:hover:bg-indigo-500 transition-colors cursor-pointer whitespace-nowrap"
               >
                 View &amp; Book
               </MagneticButton>

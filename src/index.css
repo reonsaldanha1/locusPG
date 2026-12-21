@@ -41,6 +41,82 @@
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+
+  /* Subtle ambient dot grid background */
+  .locus-dot-bg {
+    background-image: radial-gradient(rgba(54, 51, 139, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+    animation: locus-dot-drift 36s linear infinite;
+  }
+
+  .dark .locus-dot-bg {
+    background-image: radial-gradient(rgba(129, 140, 248, 0.11) 1px, transparent 1px);
+  }
+
+  /* Shimmer light sheen on primary CTAs */
+  .btn-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-120%) skewX(-20deg);
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.24) 50%,
+      transparent 100%
+    );
+    animation: locus-shimmer 4.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* Concentric sonar radar ring on campus map */
+  .locus-radar-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 9999px;
+    border: 2px solid rgba(99, 102, 241, 0.45);
+    animation: locus-radar-pulse 2.8s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+    pointer-events: none;
+  }
+
+  .locus-radar-ring-delay {
+    animation-delay: 1.4s;
+  }
+}
+
+@keyframes locus-dot-drift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 48px 48px;
+  }
+}
+
+@keyframes locus-shimmer {
+  0%,
+  72% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(140%) skewX(-20deg);
+  }
+}
+
+@keyframes locus-radar-pulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

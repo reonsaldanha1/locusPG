@@ -323,19 +323,20 @@ export function InteractiveCampusMap({
             <span className="truncate whitespace-nowrap">{college.transitLabel.split('(')[0].trim()}</span>
           </button>
 
-          {/* Centerpiece Marker: Worker "You are here" Pin OR College Campus */}
+          {/* Centerpiece Marker: Worker "You are here" Pin OR College Campus with Radar Sonar Rings */}
           <div
             style={{ left: '50%', top: '50%' }}
             className="absolute -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center"
           >
+            <span className="locus-radar-ring" aria-hidden="true" />
+            <span className="locus-radar-ring locus-radar-ring-delay" aria-hidden="true" />
             {isWorkerLocationMode ? (
               <div className="relative flex items-center gap-1.5 rounded-xl border border-emerald-400/60 bg-emerald-700 px-2.5 py-1 sm:px-3 sm:py-1.5 text-white shadow-lg">
-                <span className="absolute -inset-1 rounded-xl border-2 border-emerald-400/50 animate-ping pointer-events-none" />
                 <LocateFixed className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-emerald-100" aria-hidden="true" />
                 <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">You are here</span>
               </div>
             ) : (
-              <div className="flex items-center gap-1.5 rounded-xl border border-[#36338B]/30 bg-[#181548] px-2.5 py-1 sm:px-3 sm:py-1.5 text-white shadow-md">
+              <div className="relative flex items-center gap-1.5 rounded-xl border border-[#36338B]/30 bg-[#181548] px-2.5 py-1 sm:px-3 sm:py-1.5 text-white shadow-md">
                 <GraduationCap className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-indigo-200" aria-hidden="true" />
                 <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">
                   {college.code} Campus

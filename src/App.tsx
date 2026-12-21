@@ -536,7 +536,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8F9FC] text-slate-900 dark:bg-black dark:text-slate-100">
+    <div className="locus-dot-bg min-h-screen bg-[#F8F9FC] text-slate-900 dark:bg-black dark:text-slate-100">
       {isClerkEnabled && (
         <ClerkProfileSync
           studentProfile={studentProfile}

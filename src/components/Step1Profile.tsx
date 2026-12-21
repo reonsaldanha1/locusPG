@@ -718,7 +718,7 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
                 </button>
                 <MagneticButton
                   type="submit"
-                  className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#36338B] px-5 py-3 text-sm font-semibold text-white hover:bg-[#29266E] dark:bg-indigo-600 dark:hover:bg-indigo-500 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#36338B] focus-visible:ring-offset-2"
+                  className="btn-shimmer inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#36338B] px-5 py-3 text-sm font-semibold text-white hover:bg-[#29266E] dark:bg-indigo-600 dark:hover:bg-indigo-500 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#36338B] focus-visible:ring-offset-2"
                 >
                   <span>
                     {(profile.role ?? 'Student') === 'Worker'
