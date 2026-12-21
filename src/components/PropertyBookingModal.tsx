@@ -9,7 +9,6 @@ import {
   ChevronUp,
   Languages,
   MapPin,
-  MessageCircle,
   Navigation,
   Phone,
   ShieldCheck,
@@ -419,17 +418,6 @@ export function PropertyBookingModal({
                   >
                     <Phone className="h-3.5 w-3.5 text-[#36338B] dark:text-indigo-400" aria-hidden="true" />
                     Call Warden
-                  </a>
-                  <a
-                    href={`https://wa.me/919845000000?text=${encodeURIComponent(
-                      `Hi! I'm interested in ${property.name} (${property.neighborhood}) on LOCUS.`,
-                    )}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300"
-                  >
-                    <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                    WhatsApp
                   </a>
                   <a
                     href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(

@@ -1,5 +1,4 @@
 import {
-  Bell,
   Bookmark,
   Building2,
   Check,
@@ -7,7 +6,6 @@ import {
   ChevronUp,
   Languages,
   MapPin,
-  MessageCircle,
   Navigation,
   Scale,
   Share2,
@@ -17,7 +15,7 @@ import {
 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
-import { shareOrCopyLink, showLocalNotification } from '../utils/notifications';
+import { shareOrCopyLink } from '../utils/notifications';
 import { AMENITY_LABELS, VERIFICATION_TIER_LABELS } from '../data/locusData';
 import type { PGProperty, SharingType } from '../types/locus';
 import {
@@ -65,21 +63,11 @@ export function PropertyCard({
   const [imgError, setImgError] = useState(false);
   const [showBreakdown, setShowBreakdown] = useState(false);
   const [shareFeedback, setShareFeedback] = useState<'idle' | 'done'>('idle');
-  const [alertEnabled, setAlertEnabled] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem(`locus_alert_${property.id}`) === '1';
-    } catch {
-      return false;
-    }
-  });
   const prefersReducedMotion = useReducedMotion();
   const displayedRent = getRentForSharing(property, activeSharingFilter);
   const mapsDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
     `${property.name}, ${property.address || property.neighborhood}, Bengaluru`,
   )}&travelmode=walking`;
-  const whatsappUrl = `https://wa.me/919845000000?text=${encodeURIComponent(
-    `Hi! I found ${property.name} (${property.neighborhood}) on LOCUS at ${formatINR(displayedRent)}/mo. Is a bed available?`,
-  )}`;
 
   const handleShare = async () => {
     const shareUrl = `${window.location.origin}/?pg=${encodeURIComponent(property.id)}`;
@@ -91,24 +79,6 @@ export function PropertyCard({
     if (result !== 'failed') {
       setShareFeedback('done');
       window.setTimeout(() => setShareFeedback('idle'), 1800);
-    }
-  };
-
-  const handleToggleAlert = () => {
-    const next = !alertEnabled;
-    setAlertEnabled(next);
-    try {
-      if (next) {
-        localStorage.setItem(`locus_alert_${property.id}`, '1');
-        showLocalNotification(
-          `Alert enabled for ${property.name}`,
-          `We'll alert you on price drops or new bed openings.`,
-        );
-      } else {
-        localStorage.removeItem(`locus_alert_${property.id}`);
-      }
-    } catch {
-      // ignore
     }
   };
 
@@ -267,7 +237,7 @@ export function PropertyCard({
                 .join(' · ')}
             </p>
 
-            {/* Quick Actions: Directions, WhatsApp, Share, Bed/Price Alert */}
+            {/* Quick Actions: Directions, Share */}
             <div className="mt-3 flex flex-wrap items-center gap-1.5">
               <a
                 href={mapsDirectionsUrl}
@@ -277,15 +247,6 @@ export function PropertyCard({
               >
                 <Navigation className="h-3 w-3 shrink-0" aria-hidden="true" />
                 <span>Directions</span>
-              </a>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex h-8 items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50/70 px-2.5 text-[11px] font-semibold text-emerald-700 hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300"
-              >
-                <MessageCircle className="h-3 w-3 shrink-0" aria-hidden="true" />
-                <span>WhatsApp</span>
               </a>
               <button
                 type="button"
@@ -303,20 +264,6 @@ export function PropertyCard({
                     <span>Share</span>
                   </>
                 )}
-              </button>
-              <button
-                type="button"
-                onClick={handleToggleAlert}
-                aria-pressed={alertEnabled}
-                title="Notify me on price drop or bed availability"
-                className={`inline-flex h-8 items-center gap-1 rounded-lg border px-2.5 text-[11px] font-semibold transition-colors cursor-pointer ${
-                  alertEnabled
-                    ? 'border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-400/40 dark:bg-amber-500/15 dark:text-amber-300'
-                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-amber-300 dark:border-white/15 dark:bg-[#12121a] dark:text-slate-300'
-                }`}
-              >
-                <Bell className="h-3 w-3 shrink-0" aria-hidden="true" />
-                <span>{alertEnabled ? 'Alert On' : 'Alert'}</span>
               </button>
             </div>
           </div>

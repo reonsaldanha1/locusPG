@@ -207,10 +207,7 @@ export function Step1Profile({ profile, onChange, onContinue }: Step1ProfileProp
 
   return (
     <section className="mx-auto max-w-[1200px] px-3 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-10">
-      <div className="mb-3 sm:mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-        <span>
-          Step 1 of 2 · {(profile.role ?? 'Student') === 'Worker' ? 'Worker Profile' : 'Student Profile'}
-        </span>
+      <div className="mb-3 sm:mb-4 flex flex-wrap items-center justify-end gap-2 text-xs text-slate-500 dark:text-slate-400">
         <span>Personalized Match · Zero Brokerage</span>
       </div>
 

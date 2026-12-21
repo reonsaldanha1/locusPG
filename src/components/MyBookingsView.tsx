@@ -1,5 +1,4 @@
 import {
-  Bell,
   Calendar,
   CheckCircle2,
   CheckSquare,
@@ -11,11 +10,6 @@ import {
 import { useState } from 'react';
 import type { BookingRequest } from '../types/locus';
 import { formatINR } from '../utils/housingLogic';
-import {
-  isNotificationSupported,
-  requestNotificationPermission,
-  showLocalNotification,
-} from '../utils/notifications';
 
 interface MyBookingsViewProps {
   bookings: BookingRequest[];
@@ -93,10 +87,6 @@ export function MyBookingsView({
       return [];
     }
   });
-  const [notifStatus, setNotifStatus] = useState<string>(() =>
-    isNotificationSupported() ? Notification.permission : 'unsupported',
-  );
-
   const toggleCheck = (id: string) => {
     const next = checkedItems.includes(id)
       ? checkedItems.filter((x) => x !== id)
@@ -106,17 +96,6 @@ export function MyBookingsView({
       localStorage.setItem('locus_movein_checklist', JSON.stringify(next));
     } catch {
       // ignore
-    }
-  };
-
-  const handleEnableNotifications = async () => {
-    const res = await requestNotificationPermission();
-    setNotifStatus(res);
-    if (res === 'granted') {
-      showLocalNotification(
-        'LOCUS Alerts Enabled',
-        'You will receive booking reminders and bed availability alerts.',
-      );
     }
   };
 
@@ -132,20 +111,6 @@ export function MyBookingsView({
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          {notifStatus !== 'unsupported' && (
-            <button
-              type="button"
-              onClick={handleEnableNotifications}
-              className={`inline-flex h-11 items-center gap-2 rounded-xl border px-4 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                notifStatus === 'granted'
-                  ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300'
-                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-white/15 dark:bg-[#12121a] dark:text-slate-200'
-              }`}
-            >
-              <Bell className="h-4 w-4" aria-hidden="true" />
-              {notifStatus === 'granted' ? 'Alerts Enabled' : 'Enable Visit Alerts'}
-            </button>
-          )}
           <button
             type="button"
             onClick={onExplorePGs}
